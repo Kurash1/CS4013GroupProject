@@ -35,7 +35,7 @@ public class StudentMenu implements IMenu {
 		int choice = 0;
 
 		do {
-			System.out.println("\n===== STUDENT MENU =====");
+			System.out.println("===== STUDENT MENU =====");
 			System.out.println("1. View Personal Details");
 			System.out.println("2. Update Personal Details");
 			System.out.println("3. View Programme Information");
@@ -74,7 +74,7 @@ public class StudentMenu implements IMenu {
 						break;
 
 					case 0:
-						App.menu = new LoginMenu();
+						App.menu = new MainMenu();
 						break;
 
 					default:
@@ -94,7 +94,7 @@ public class StudentMenu implements IMenu {
 	 */
 	private void viewPersonalDetails() throws Exception {
 
-		System.out.println("\n===== PERSONAL DETAILS =====");
+		System.out.println("===== PERSONAL DETAILS =====");
 
 		System.out.println("Student ID: " + student.getStudentID());
 		System.out.println("First Name: " + student.getFirstName());
@@ -119,7 +119,7 @@ public class StudentMenu implements IMenu {
 		int choice;
 
 		do {
-			System.out.println("\n===== UPDATE PERSONAL DETAILS =====");
+			System.out.println("===== UPDATE PERSONAL DETAILS =====");
 			System.out.println("1. Update First Name");
 			System.out.println("2. Update Last Name");
 			System.out.println("3. Update Email");
@@ -128,7 +128,7 @@ public class StudentMenu implements IMenu {
 			System.out.println("6. Update Correspondence Address");
 			System.out.println("0. Return to Student Menu");
 
-			System.out.print("Enter your choice: ");
+			System.out.print("Choice: ");
 
 			while (!App.input.hasNextInt()) {
 				System.out.println("Please enter a valid number.");
@@ -197,7 +197,7 @@ public class StudentMenu implements IMenu {
 	 */
 	private void viewProgrammeInformation() {
 
-		System.out.println("\n===== PROGRAMME INFORMATION =====");
+		System.out.println("===== PROGRAMME INFORMATION =====");
 		// Transcript already holds the Programme reference for this student.
 		if (transcript == null || transcript.getProgramme() == null) {
 			throw new UnsupportedOperationException("Not yet implemented");
@@ -214,7 +214,7 @@ public class StudentMenu implements IMenu {
 	 */
 	private void viewRegisteredModules() {
 
-		System.out.println("\n===== REGISTERED MODULES =====");
+		System.out.println("===== REGISTERED MODULES =====");
 		// Semester module results are not a complete registration record.
 		// StudentRecordsSystem must supply the student's registered modules.
 		throw new UnsupportedOperationException("Not yet implemented");
@@ -244,7 +244,7 @@ public class StudentMenu implements IMenu {
 		 * the official module registration.
 		 */
 
-		System.out.println("\n===== OPTIONAL MODULE SELECTION =====");
+		System.out.println("===== OPTIONAL MODULE SELECTION =====");
 		// Programme must supply eligible optional modules; StudentRecordsSystem
 		// must validate and register the student's selection.
 		throw new UnsupportedOperationException("Not yet implemented");
@@ -258,7 +258,7 @@ public class StudentMenu implements IMenu {
 	 */
 	private void viewTranscript() throws Exception {
 
-		System.out.println("\n===== ACADEMIC TRANSCRIPT =====");
+		System.out.println("===== ACADEMIC TRANSCRIPT =====");
 
 		if (transcript == null) {
 			throw new UnsupportedOperationException("Not yet implemented");

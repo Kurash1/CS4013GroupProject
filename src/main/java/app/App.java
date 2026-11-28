@@ -8,7 +8,7 @@ import java.util.Scanner;
 import db.*;
 
 public class App {
-	public static IMenu menu = new LoginMenu();
+	public static IMenu menu = new MainMenu();
 	public static boolean running = true;
 	public static Scanner input;
 
