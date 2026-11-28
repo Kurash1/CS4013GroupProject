@@ -44,35 +44,22 @@ public class FacultyMenu {
 			System.out.println("4. Show award classification");
 			System.out.println("5. Hold exam board");
 			System.out.println("0. Exit");
-			System.out.print("Choice: ");
-			String choice = App.input.nextLine().trim();
+			int choice = Input.getInt("Choice: ", 0, 5);
 
-			if (choice.equals("1")) {
+			if (choice == 1) {
 				recordResult();
-			} else if (choice.equals("2")) {
+			} else if (choice == 2) {
 				showSemesterQca();
-			} else if (choice.equals("3")) {
+			} else if (choice == 3) {
 				showProgression();
-			} else if (choice.equals("4")) {
+			} else if (choice == 4) {
 				showAward();
-			} else if (choice.equals("5")) {
+			} else if (choice == 5) {
 				holdExamBoard();
-			} else if (choice.equals("0")) {
+			} else if (choice == 0) {
 				running = false;
 			} else {
 				System.out.println("Invalid choice.");
-			}
-		}
-	}
-
-	// Reads a number from the user, asking again if the input is not a number
-	private double readNumber(String prompt) {
-		while (true) {
-			System.out.print(prompt);
-			try {
-				return Double.parseDouble(App.input.nextLine().trim());
-			} catch (NumberFormatException e) {
-				System.out.println("Please enter a number.");
 			}
 		}
 	}
@@ -86,9 +73,9 @@ public class FacultyMenu {
 		Result r = new Result();
 		r.studentID = readText("Student ID: ");
 		r.moduleCode = readText("Module code: ");
-		r.semester = (int) readNumber("Semester (1 or 2): ");
-		r.credits = (int) readNumber("Module credits: ");
-		r.percentage = readNumber("Percentage (0-100): ");
+		r.semester = Input.getInt("Semester (1 or 2): ", 1, 2);
+		r.credits = Input.getInt("Module credits: ");
+		r.percentage = Input.getInt("Percentage (0-100): ", 0, 100);
 
 		if (!Grades.isValidPercentage(r.percentage) || r.credits <= 0) {
 			System.out.println("Invalid percentage or credits. Result not saved.");
@@ -111,7 +98,7 @@ public class FacultyMenu {
 
 	private void showSemesterQca() {
 		String id = readText("Student ID: ");
-		int semester = (int) readNumber("Semester: ");
+		int semester = Input.getInt("Semester: ");
 		ArrayList<Double> marks = new ArrayList<>();
 		ArrayList<Integer> credits = new ArrayList<>();
 		collect(id, semester, marks, credits);
@@ -162,16 +149,5 @@ public class FacultyMenu {
 		}
 		double qca = Grades.calculateQCA(marks, credits);
 		System.out.println(department.holdExamBoard(id, qca, Grades.countFails(marks)));
-	}
-
-	/**
-	 * Temporary entry point to test this menu alone. Remove it when the group's
-	 * main class (StudentRecordsSimulation) is ready.
-	 * 
-	 * @param args not used
-	 */
-	public static void main(String[] args) {
-		Department dept = new Department("Computer Science and Information Systems");
-		new FacultyMenu(dept).run();
 	}
 }
