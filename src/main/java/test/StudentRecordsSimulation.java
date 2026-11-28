@@ -57,8 +57,6 @@ public class StudentRecordsSimulation {
 		 * can be demonstrated before those classes are integrated.
 		 */
 
-		Transcript transcript = null;
-
 		/*
 		 * STUDENT MENU
 		 *
@@ -75,7 +73,7 @@ public class StudentRecordsSimulation {
 		IUser demo = new StudentUser("john-murphy", "demo-only", "12345678");
 		if (IUser.tryLogin(demo, "demo-only") == false)
 			return;
-		StudentMenu studentMenu = new StudentMenu(student, transcript);
+		StudentMenu studentMenu = new StudentMenu(student);
 
 		// Start the student menu.
 		studentMenu.Open();

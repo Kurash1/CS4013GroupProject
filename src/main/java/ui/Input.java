@@ -12,16 +12,17 @@ public class Input {
 		Integer cur = null;
 
 		while (cur == null) {
-			System.out.print(request);
+			String input = getString(request);
 
-			if (App.input.hasNextInt()) {
-				cur = App.input.nextInt();
+			try {
+				cur = Integer.parseInt(input);
 				if (cur < min)
 					cur = null;
 				else if (cur > max)
 					cur = null;
 				else
 					break;
+			} catch (Exception e) {
 			}
 
 			System.out.println("Invalid input");
@@ -32,7 +33,7 @@ public class Input {
 
 	public static String getString(String request) {
 		System.out.print(request);
-		return App.input.next();
+		return App.input.nextLine();
 	}
 
 	public static IUser getUser() {

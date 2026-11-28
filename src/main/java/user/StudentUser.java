@@ -45,7 +45,7 @@ public class StudentUser implements IUser {
 	}
 
 	public IMenu getMenu() {
-		return new StudentMenu(getStudent(), null);
+		return new StudentMenu(getStudent());
 	}
 
 	public static void serialize(CSVWriter writer) {
