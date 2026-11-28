@@ -4,6 +4,7 @@ import uni.*;
 import view.*;
 import user.*;
 import ui.*;
+import ui.student.StudentMenu;
 
 /* INTEGRATION HANDOFF: Member 4 will replace the sample-data startup with authenticated CSV-backed data. */
 /**

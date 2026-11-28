@@ -4,6 +4,7 @@ import javax.crypto.SecretKey;
 
 import sec.PasswordEncryption;
 import ui.*;
+import ui.faculty.FacultyMenu;
 import uni.Department;
 import db.*;
 

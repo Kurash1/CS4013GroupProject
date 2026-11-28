@@ -5,6 +5,7 @@ import javax.crypto.SecretKey;
 import db.*;
 import sec.PasswordEncryption;
 import ui.*;
+import ui.student.StudentMenu;
 import uni.*;
 
 public class StudentUser implements IUser {

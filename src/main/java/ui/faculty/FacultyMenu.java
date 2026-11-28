@@ -1,9 +1,10 @@
-package ui;
+package ui.faculty;
 
 import java.util.ArrayList;
 import app.App;
 import uni.*;
 import view.*;
+import ui.*;
 
 /**
  * Command-line menu for faculty staff. Lets them enter module results and look

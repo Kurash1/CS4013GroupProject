@@ -1,8 +1,9 @@
-package ui;
+package ui.student;
 
 import app.App;
 import uni.*;
 import view.*;
+import ui.*;
 
 /**
  * Provides a command-line student menu using permissions obtained from Login.
