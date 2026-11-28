@@ -10,7 +10,7 @@ import view.*;
  * up semester QCA, progression, award classification and exam board decisions.
  * Results are kept in memory for now; but can be replaced by member 1 or 4 :).
  */
-public class FacultyMenu {
+public class FacultyMenu implements IMenu {
 
 	// One module result (private helper, so it is not an extra project class).
 	private static class Result {
@@ -34,7 +34,7 @@ public class FacultyMenu {
 	}
 
 	// Runs the menu until the user chooses to exit.
-	public void run() {
+	public void Open() {
 		boolean running = true;
 		while (running) {
 			System.out.println("\n=== Faculty Menu ===");
@@ -57,6 +57,7 @@ public class FacultyMenu {
 			} else if (choice == 5) {
 				holdExamBoard();
 			} else if (choice == 0) {
+				App.menu = new LoginMenu();
 				running = false;
 			} else {
 				System.out.println("Invalid choice.");

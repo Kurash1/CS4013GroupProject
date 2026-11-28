@@ -1,6 +1,8 @@
 package uni;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+
 import view.*;
 
 /**
@@ -14,10 +16,17 @@ public class Department {
 	private ArrayList<String> programmeCodes;
 	private ArrayList<String> moduleCodes;
 
+	private static HashMap<String, Department> departments = new HashMap<String, Department>();
+
 	public Department(String name) {
 		this.name = name;
 		this.programmeCodes = new ArrayList<>();
 		this.moduleCodes = new ArrayList<>();
+		departments.put(name, this);
+	}
+
+	public static Department getDepartment(String name) {
+		return departments.getOrDefault(name, null);
 	}
 
 	// Gets the department name.

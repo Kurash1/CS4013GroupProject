@@ -4,10 +4,12 @@ import javax.crypto.SecretKey;
 
 import sec.PasswordEncryption;
 import ui.*;
+import uni.Department;
 import db.*;
 
 public class FacultyUser implements IUser {
-	public String username;
+	private String department;
+	private String username;
 	private byte[] passwordHashed;
 	private SecretKey passwordSalt;
 
@@ -16,7 +18,8 @@ public class FacultyUser implements IUser {
 		users.put(username, this);
 	}
 
-	public FacultyUser(String username, String password) throws Exception {
+	public FacultyUser(String department, String username, String password) throws Exception {
+		this.department = department;
 		this.username = username;
 		SecretKey key = PasswordEncryption.getNewKey();
 		this.passwordHashed = PasswordEncryption.encrypt(password, key);
@@ -37,7 +40,7 @@ public class FacultyUser implements IUser {
 	}
 
 	public IMenu getMenu() {
-		return new LoginMenu();
+		return new FacultyMenu(Department.getDepartment(department));
 	}
 
 	public static void serialize(CSVWriter writer) {
@@ -45,6 +48,7 @@ public class FacultyUser implements IUser {
 			if (user instanceof FacultyUser faculty) {
 				writer.startObject("faculty-user");
 				writer.writeString(faculty.username);
+				writer.writeString(faculty.department);
 				writer.writeBytes(faculty.passwordHashed);
 				writer.writeKey(faculty.passwordSalt);
 				writer.endObject();
@@ -56,7 +60,8 @@ public class FacultyUser implements IUser {
 			return;
 
 		FacultyUser user = new FacultyUser(field.getString(0));
-		user.passwordHashed = field.getBytes(1);
-		user.passwordSalt = field.getKey(2);
+		user.department = field.getString(1);
+		user.passwordHashed = field.getBytes(2);
+		user.passwordSalt = field.getKey(3);
 	}
 }

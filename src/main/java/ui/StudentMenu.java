@@ -44,15 +44,7 @@ public class StudentMenu implements IMenu {
 			System.out.println("6. View Academic Transcript");
 			System.out.println("0. Log Out");
 
-			while (true) {
-				try {
-					System.out.print("Enter your choice: ");
-					choice = App.input.nextInt();
-					break;
-				} catch (Exception e) {
-					System.out.println("Please enter a valid number.");
-				}
-			}
+			choice = Input.getInt("Enter your choice: ", 0, 6);
 
 			try {
 				switch (choice) {
