@@ -38,10 +38,64 @@ public class UsersMenu implements IMenu {
 		}
 	}
 
-	private void ViewUser() {
+	private void ViewUser() throws Exception {
 		IUser user = Input.getUser();
 		System.out.println();
 		System.out.println(user);
+		System.out.println("1. Reset Password");
+		System.out.println("2. Edit Account Details");
+		System.out.println("0. Return");
+
+		int action = Input.getInt("Choice: ", 0, 2);
+		if (action == 0)
+			return;
+		if (action == 1) {
+			String password = Input.getString("New Password: ");
+			if (!password.isBlank())
+				user.setPassword(password);
+			else
+				System.out.println("Password required");
+			return;
+		}
+
+		if (user instanceof FacultyUser faculty) {
+			faculty.setDepartment(Input.getDepartment().getName());
+			return;
+		}
+
+		if (!(user instanceof StudentUser studentUser))
+			return;
+
+		Student student = studentUser.getStudent();
+		if (student == null) {
+			System.out.println("No linked student record exists.");
+			return;
+		}
+
+		System.out.println("1. First Name: " + student.getFirstName());
+		System.out.println("2. Last Name: " + student.getLastName());
+		System.out.println("3. Email: " + student.getEmail());
+		System.out.println("4. Phone Number: " + student.getPhoneNumber());
+		System.out.println("5. Term-Time Address: " + student.getTermTimeAddress());
+		System.out.println("6. Correspondence Address: " + student.getCorrespondenceAddress());
+		System.out.println("7. Programme: " + student.getProgrammeCode());
+		System.out.println("0. Return to Users Menu");
+
+		int choice = Input.getInt("Would you like to Update any Field? ", 0, 7);
+		if (choice == 1)
+			student.setFirstName(Input.getString("New First Name: "));
+		else if (choice == 2)
+			student.setLastName(Input.getString("New Last Name: "));
+		else if (choice == 3)
+			student.setEmail(Input.getString("New Email: "));
+		else if (choice == 4)
+			student.setPhoneNumber(Input.getString("New Phone Number: "));
+		else if (choice == 5)
+			student.setTermTimeAddress(Input.getString("New Term-Time Address: "));
+		else if (choice == 6)
+			student.setCorrespondenceAddress(Input.getString("New Correspondence Address: "));
+		else if (choice == 7)
+			student.setProgramme(Input.getProgramme().getCode());
 	}
 
 	private void NewUser() throws Exception {
@@ -74,7 +128,13 @@ public class UsersMenu implements IMenu {
 
 		String password = Input.getString("Password: ");
 
-		new Student(firstName, lastName, studentID, email, termTimeAddress, correspondenceAddress, phoneNumber);
+		if (uni.Programme.programmes.isEmpty()) {
+			System.out.println("Create a programme first.");
+			return;
+		}
+		uni.Programme programme = Input.getProgramme();
+		new Student(firstName, lastName, studentID, email, termTimeAddress, correspondenceAddress, phoneNumber,
+				programme.getCode());
 		new StudentUser(studentID, password, studentID);
 	}
 

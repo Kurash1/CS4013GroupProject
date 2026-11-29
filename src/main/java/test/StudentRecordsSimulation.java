@@ -37,6 +37,11 @@ public class StudentRecordsSimulation {
 		 * be retrieved from the system's CSV files.
 		 */
 
+		// Temporary programme for the standalone demonstration.
+		Department department = new Department("Demo Computing");
+		Programme programme = Programme.create("UNDERGRADUATE", "DEMO",
+				"Demo Computing", department.getName(), 4, false);
+
 		Student student = new Student(
 				"John",
 				"Murphy",
@@ -44,7 +49,8 @@ public class StudentRecordsSimulation {
 				"john.murphy@studentmail.ul.ie",
 				"Castletroy, Limerick",
 				"Dublin, Ireland",
-				"0871234567");
+				"0871234567",
+				programme.getCode());
 
 		/*
 		 * TRANSCRIPT

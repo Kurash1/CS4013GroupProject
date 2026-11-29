@@ -77,6 +77,25 @@ public class Module {
 		return true;
 	}
 
+	/** Updates the title, using the constructor's validation. */
+	public void setTitle(String title) {
+		if (title == null || title.trim().isEmpty())
+			throw new IllegalArgumentException("Title required");
+		this.title = title.trim();
+	}
+
+	/** Updates credits within the supported range. */
+	public void setCredits(int credits) {
+		if (credits < 1 || credits > 60)
+			throw new IllegalArgumentException("Credits must be 1–60");
+		this.credits = credits;
+	}
+
+	/** Updates the assessment mode. */
+	public void setPassFail(boolean passFail) {
+		this.passFail = passFail;
+	}
+
 	/** @return the module code */
 	public String getCode() {
 		return code;

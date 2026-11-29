@@ -13,6 +13,11 @@ public class CSVField {
 		this.fields = fields;
 	}
 
+	/** Checks whether an optional field exists. */
+	public boolean hasField(int index) {
+		return index >= 0 && index + 1 < fields.length;
+	}
+
 	public String getType() {
 		return fields[0];
 	}

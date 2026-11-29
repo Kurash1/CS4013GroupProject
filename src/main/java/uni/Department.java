@@ -41,6 +41,27 @@ public class Department {
 		return name;
 	}
 
+	/** Renames the department and updates all known name-based references. */
+	public void setName(String name) {
+		if (name == null || name.trim().isEmpty())
+			throw new IllegalArgumentException("Name required");
+		name = name.trim();
+		if (name.equals(this.name))
+			return;
+		if (departments.containsKey(name))
+			throw new IllegalArgumentException("Department already exists");
+		String old = this.name;
+		departments.put(name, this);
+		for (Programme p : Programme.programmes.values())
+			if (p.getDepartment() == this)
+				p.setDepartment(name);
+		for (user.IUser u : user.IUser.users.values())
+			if (u instanceof user.FacultyUser f && old.equals(f.getDepartmentName()))
+				f.setDepartment(name);
+		departments.remove(old);
+		this.name = name;
+	}
+
 	// Adds a programme code if not already present.
 	public void addProgramme(String programmeCode) {
 		if (!programmeCodes.contains(programmeCode)) {

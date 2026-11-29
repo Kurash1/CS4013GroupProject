@@ -10,6 +10,9 @@ import ui.*;
 public interface IUser {
 	public String getUsername();
 
+	/** Replaces the password using the existing encryption scheme. */
+	public void setPassword(String password) throws Exception;
+
 	public byte[] getPasswordHashed();
 
 	public SecretKey getPasswordSalt();

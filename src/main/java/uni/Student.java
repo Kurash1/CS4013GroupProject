@@ -22,6 +22,8 @@ public class Student {
 	private String correspondenceAddress;
 	private String phoneNumber;
 
+	private String programmeCode;
+
 	public static HashMap<String, Student> students = new HashMap<String, Student>();
 
 	/**
@@ -34,12 +36,13 @@ public class Student {
 	 * @param termTimeAddress       term-time postal address
 	 * @param correspondenceAddress correspondence postal address
 	 * @param phoneNumber           contact telephone number
+	 * @param programmeCode         code of an existing programme
 	 */
 
 	// Constructor
 	public Student(String firstName, String lastName, String studentID,
 			String email, String termTimeAddress,
-			String correspondenceAddress, String phoneNumber) {
+			String correspondenceAddress, String phoneNumber, String programmeCode) {
 
 		this.firstName = firstName;
 		this.lastName = lastName;
@@ -48,12 +51,33 @@ public class Student {
 		this.termTimeAddress = termTimeAddress;
 		this.correspondenceAddress = correspondenceAddress;
 		this.phoneNumber = phoneNumber;
+		setProgramme(programmeCode);
 		students.put(studentID, this);
 	}
 
 	protected Student(String studentID) {
 		this.studentID = studentID;
 		students.put(studentID, this);
+	}
+
+	/**
+	 * Returns the stored programme code, or null for legacy unassigned students.
+	 */
+	public String getProgrammeCode() {
+		return programmeCode;
+	}
+
+	/** Resolves the programme after loading. */
+	public Programme getProgramme() {
+		return Programme.getProgramme(programmeCode);
+	}
+
+	/** Assigns an existing programme. */
+	public void setProgramme(String code) {
+		Programme p = Programme.getProgramme(code);
+		if (p == null)
+			throw new IllegalArgumentException("Unknown programme");
+		programmeCode = p.getCode();
 	}
 
 	public static void serialize(CSVWriter writer) {
@@ -66,6 +90,7 @@ public class Student {
 			writer.writeString(student.termTimeAddress);
 			writer.writeString(student.correspondenceAddress);
 			writer.writeString(student.phoneNumber);
+			writer.writeString(student.programmeCode == null ? "" : student.programmeCode);
 			writer.endObject();
 		}
 	}
@@ -81,6 +106,10 @@ public class Student {
 		student.termTimeAddress = field.getString(4);
 		student.correspondenceAddress = field.getString(5);
 		student.phoneNumber = field.getString(6);
+		if (field.hasField(7)) {
+			String code = field.getString(7);
+			student.programmeCode = code.isEmpty() ? null : code;
+		}
 	}
 
 	public static Student getStudent(String studentID) {

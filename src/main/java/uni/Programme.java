@@ -182,6 +182,52 @@ public abstract class Programme {
 		return new HashMap<String, ProgrammeModule>(modules);
 	}
 
+	/** Updates the programme title. */
+	public void setTitle(String title) {
+		if (title == null || title.trim().isEmpty())
+			throw new IllegalArgumentException("Title required");
+		this.title = title.trim();
+	}
+
+	/** Updates duration without invalidating existing module years. */
+	public void setDurationYears(int years) {
+		if (years < 1 || years > 8)
+			throw new IllegalArgumentException("Duration must be 1–8");
+		for (ProgrammeModule entry : modules.values())
+			if (entry.getYearOfStudy() > years)
+				throw new IllegalArgumentException("Existing module exceeds duration");
+		durationYears = years;
+	}
+
+	/** Transfers the programme and updates department membership. */
+	public void setDepartment(String name) {
+		Department next = Department.getDepartment(name);
+		if (next == null)
+			throw new IllegalArgumentException("Unknown department");
+		Department old = getDepartment();
+		if (old != null)
+			old.getProgrammeCodes().remove(code);
+		department = name;
+		next.addProgramme(code);
+	}
+
+	/**
+	 * Returns a derived list of students, avoiding duplicated persisted
+	 * relationships.
+	 */
+	public java.util.ArrayList<Student> getStudents() {
+		java.util.ArrayList<Student> result = new java.util.ArrayList<>();
+		for (Student student : Student.students.values())
+			if (code.equals(student.getProgrammeCode()))
+				result.add(student);
+		return result;
+	}
+
+	/** Updates a student's programme assignment. */
+	public void addStudent(Student student) {
+		student.setProgramme(code);
+	}
+
 	/** @return the programme code */
 	public String getCode() {
 		return code;

@@ -45,7 +45,39 @@ public class ProgrammesMenu implements IMenu {
 	public void ViewProgramme() {
 		Programme programme = Input.getProgramme();
 		System.out.println();
-		System.out.println(programme.toString());
+		System.out.println(programme);
+		System.out.println("Department: " + programme.getDepartment());
+		System.out.println("Type: " + programme.getType());
+		for (uni.ProgrammeModule entry : programme.getModules().values())
+			System.out.println(entry);
+
+		System.out.println("1. Add Module to this Programme");
+		System.out.println("2. Edit Title");
+		System.out.println("3. Edit Duration");
+		System.out.println("4. Change Department");
+		System.out.println("5. Assign Student");
+		System.out.println("6. List Students");
+		System.out.println("0. Return to Programmes Menu");
+
+		int choice = Input.getInt("Choice: ", 0, 6);
+		if (choice == 1)
+			AddModuleToProgramme(programme);
+
+		try {
+			if (choice == 2)
+				programme.setTitle(Input.getString("New Title: "));
+			else if (choice == 3)
+				programme.setDurationYears(Input.getInt("Years: ", 1, 8));
+			else if (choice == 4)
+				programme.setDepartment(Input.getDepartment().getName());
+			else if (choice == 5)
+				programme.addStudent(Input.getStudent());
+			else if (choice == 6)
+				for (uni.Student student : programme.getStudents())
+					System.out.println(student.getStudentID());
+		} catch (IllegalArgumentException e) {
+			System.out.println(e.getMessage());
+		}
 	}
 
 	public void NewDepartment() {
@@ -88,15 +120,23 @@ public class ProgrammesMenu implements IMenu {
 	}
 
 	public void AddModuleToProgramme() {
-		Programme programme = Input.getProgramme();
+		AddModuleToProgramme(Input.getProgramme());
+	}
+
+	/** Adds a module to the selected programme. */
+	private void AddModuleToProgramme(Programme programme) {
 		Module module = Input.getModule();
+		if (programme.findModule(module.getCode()) != null) {
+			System.out.println("Module already belongs to this programme.");
+			return;
+		}
 
 		int duration = programme.getDurationYears();
 		int year = Input.getInt(String.format("Year of Study (1-%d): ", duration), 1, duration);
 
 		System.out.println("1. Autumn");
 		System.out.println("2. Spring");
-		int termChoice = Input.getInt("Choice: ");
+		int termChoice = Input.getInt("Choice: ", 1, 2);
 		Term term = termChoice == 1 ? Term.AUTUMN : Term.SPRING;
 
 		programme.addModule(module.getCode(), year, term);

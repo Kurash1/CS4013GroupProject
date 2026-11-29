@@ -39,6 +39,30 @@ public class ModuleMenu implements IMenu {
 		Module module = Input.getModule();
 		System.out.println();
 		System.out.println(module);
+		System.out.println("1. Lecturer: " + module.getLecturer());
+		System.out.println("2. Remove Lecturer");
+		System.out.println("3. Title: " + module.getTitle());
+		System.out.println("4. Credits: " + module.getCredits());
+		System.out.println("5. Pass/Fail: " + module.isPassFail());
+		System.out.println("0. Return to Module Menu");
+		int choice = Input.getInt("Would you like to Update any Field? ", 0, 5);
+		if (choice == 1) {
+			String lecturer = Input.getString("New Lecturer Username: ");
+			while ((IUser.getUser(lecturer) instanceof FacultyUser) == false)
+				lecturer = Input.getString("No faculty by that username. Try again: ");
+			module.setLecturer(lecturer);
+		} else if (choice == 2) {
+			module.setLecturer(null);
+		} else if (choice == 3) {
+			try {
+				module.setTitle(Input.getString("New Title: "));
+			} catch (IllegalArgumentException e) {
+				System.out.println(e.getMessage());
+			}
+		} else if (choice == 4)
+			module.setCredits(Input.getInt("Credits: ", 1, 60));
+		else if (choice == 5)
+			module.setPassFail(Input.getInt("1. Pass/Fail, 2. Graded: ", 1, 2) == 1);
 	}
 
 	public void NewModule() {
@@ -47,8 +71,8 @@ public class ModuleMenu implements IMenu {
 			code = Input.getString("Module with this id already exists\nModule Code: ");
 		String title = Input.getString("Title: ");
 		int credits = Input.getInt("Credits: ", 0, Integer.MAX_VALUE);
-		System.out.println("1. Is Pass Fail");
-		System.out.println("2. Is Not Pass Fail");
+		System.out.println("1. Pass/Faile");
+		System.out.println("2. Graded");
 		int passFail = Input.getInt("Choice: ", 1, 2);
 		String lecturer = Input.getString("Lecturer: ");
 		while (IUser.users.containsKey(lecturer) == false

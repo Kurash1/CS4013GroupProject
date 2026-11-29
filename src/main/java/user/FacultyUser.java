@@ -28,8 +28,30 @@ public class FacultyUser implements IUser {
 		users.put(username, this);
 	}
 
+	/** Returns the stored department name. */
+	public String getDepartmentName() {
+		return department;
+	}
+
+	/** Assigns an existing department. */
+	public void setDepartment(String department) {
+		if (Department.getDepartment(department) == null)
+			throw new IllegalArgumentException("Unknown department");
+		this.department = department;
+	}
+
 	public String getUsername() {
 		return username;
+	}
+
+	/** Replaces the password and generates a fresh key. */
+	public void setPassword(String password) throws Exception {
+		if (password == null || password.isBlank())
+			throw new IllegalArgumentException("Password required");
+		SecretKey key = PasswordEncryption.getNewKey();
+		byte[] hash = PasswordEncryption.encrypt(password, key);
+		passwordHashed = hash;
+		passwordSalt = key;
 	}
 
 	public byte[] getPasswordHashed() {

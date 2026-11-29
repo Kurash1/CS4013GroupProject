@@ -29,6 +29,16 @@ public class AdminUser implements IUser {
 		return username;
 	}
 
+	/** Replaces the password and generates a fresh key. */
+	public void setPassword(String password) throws Exception {
+		if (password == null || password.isBlank())
+			throw new IllegalArgumentException("Password required");
+		SecretKey key = PasswordEncryption.getNewKey();
+		byte[] hash = PasswordEncryption.encrypt(password, key);
+		passwordHashed = hash;
+		passwordSalt = key;
+	}
+
 	public byte[] getPasswordHashed() {
 		return passwordHashed;
 	}

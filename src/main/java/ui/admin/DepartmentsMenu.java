@@ -36,7 +36,29 @@ public class DepartmentsMenu implements IMenu {
 	private void ViewDepartment() {
 		Department department = Input.getDepartment();
 		System.out.println();
-		System.out.println(department.toString());
+		System.out.println(department);
+		System.out.println("1. Add Module");
+		System.out.println("2. Register Existing Programme");
+		System.out.println("3. Rename Department");
+		System.out.println("0. Return to Departments Menu");
+		int choice = Input.getInt("Choice: ", 0, 3);
+
+		if (choice == 3) {
+			try {
+				department.setName(Input.getString("New Name: "));
+			} catch (IllegalArgumentException e) {
+				System.out.println(e.getMessage());
+			}
+		} else if (choice == 1) {
+			department.addModule(Input.getModule().getCode());
+		} else if (choice == 2) {
+			uni.Programme programme = Input.getProgramme();
+			if (programme.getDepartment() == department) {
+				department.addProgramme(programme.getCode());
+			} else {
+				System.out.println("Programme belongs to another department.");
+			}
+		}
 	}
 
 	private void NewDepartment() throws Exception {
