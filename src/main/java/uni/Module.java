@@ -21,13 +21,13 @@ import db.*;
  * @author Mursal Karimzada
  */
 public class Module {
-	private static HashMap<String, Module> modules = new HashMap<String, Module>();
+	public static HashMap<String, Module> modules = new HashMap<String, Module>();
 
 	private String code;
 	private String title;
 	private int credits;
 	private boolean passFail;
-	private Integer lecturerId; // null means no lecturer yet
+	private String lecturer; // null means no lecturer yet
 
 	/**
 	 * Creates a module with no lecturer.
@@ -98,8 +98,8 @@ public class Module {
 	}
 
 	/** @return the lecturer's user ID, or null if none is assigned */
-	public Integer getLecturerId() {
-		return lecturerId;
+	public String getLecturer() {
+		return lecturer;
 	}
 
 	/**
@@ -107,8 +107,8 @@ public class Module {
 	 *
 	 * @param lecturerId the lecturer's user ID, or null to remove
 	 */
-	public void setLecturerId(Integer lecturerId) {
-		this.lecturerId = lecturerId;
+	public void setLecturer(String lecturerId) {
+		this.lecturer = lecturerId;
 	}
 
 	/**
@@ -117,8 +117,8 @@ public class Module {
 	 * @param userId a user ID
 	 * @return true if that user is the lecturer
 	 */
-	public boolean isTaughtBy(int userId) {
-		return lecturerId != null && lecturerId == userId;
+	public boolean isTaughtBy(String username) {
+		return lecturer != null && lecturer.equals(username);
 	}
 
 	/**
@@ -148,10 +148,10 @@ public class Module {
 			writer.writeString(m.title);
 			writer.writeInt(m.credits);
 			writer.writeString(String.valueOf(m.passFail));
-			if (m.lecturerId == null) {
+			if (m.lecturer == null) {
 				writer.writeString("");
 			} else {
-				writer.writeString(m.lecturerId.toString());
+				writer.writeString(m.lecturer.toString());
 			}
 			writer.endObject();
 		}
@@ -170,10 +170,7 @@ public class Module {
 		String code = field.getString(0);
 		Module module = new Module(code, field.getString(1), field.getInt(2),
 				Boolean.parseBoolean(field.getString(3)));
-		String lecturer = field.getString(4);
-		if (!lecturer.isEmpty()) {
-			module.lecturerId = Integer.parseInt(lecturer);
-		}
+		module.lecturer = field.getString(4);
 	}
 
 	/** @return e.g. "CS4013 Object Oriented Development (6 credits)" */

@@ -5,6 +5,8 @@ import java.io.FileWriter;
 import java.util.Scanner;
 
 import uni.Department;
+import uni.Module;
+import uni.Programme;
 import uni.Student;
 import user.AdminUser;
 import user.FacultyUser;
@@ -20,6 +22,8 @@ public class CSVDatabase {
 		StudentUser.serialize(writer);
 
 		Department.serialize(writer);
+		Module.serialize(writer);
+		Programme.serialize(writer);
 		Student.serialize(writer);
 
 		csv.write(writer.construct());
@@ -38,6 +42,8 @@ public class CSVDatabase {
 			StudentUser.deserialize(field);
 
 			Department.deserialize(field);
+			Module.deserialize(field);
+			Programme.deserialize(field);
 			Student.deserialize(field);
 		}
 		reader.close();

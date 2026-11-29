@@ -4,7 +4,9 @@ import app.App;
 import ui.IMenu;
 import ui.Input;
 import uni.Department;
+import uni.Module;
 import uni.Programme;
+import uni.Term;
 import uni.programmes.PostgraduateProgramme;
 import uni.programmes.ResearchProgramme;
 import uni.programmes.UndergraduateProgramme;
@@ -15,9 +17,10 @@ public class ProgrammesMenu implements IMenu {
 		System.out.println("1. List Programmes");
 		System.out.println("2. View Programme");
 		System.out.println("3. New Programme");
+		System.out.println("4. Add Module to Programme");
 		System.out.println("0. Exit");
 
-		int choice = Input.getInt("Choice: ", 0, 3);
+		int choice = Input.getInt("Choice: ", 0, 4);
 
 		if (choice == 0) {
 			App.menu = new AdminMenu();
@@ -27,6 +30,8 @@ public class ProgrammesMenu implements IMenu {
 			ViewProgramme();
 		} else if (choice == 3) {
 			NewDepartment();
+		} else if (choice == 4) {
+			AddModuleToProgramme();
 		}
 	}
 
@@ -80,5 +85,20 @@ public class ProgrammesMenu implements IMenu {
 				new ResearchProgramme(code, title, "PHD", department.getName(), duration, choice3 == 1);
 			}
 		}
+	}
+
+	public void AddModuleToProgramme() {
+		Programme programme = Input.getProgramme();
+		Module module = Input.getModule();
+
+		int duration = programme.getDurationYears();
+		int year = Input.getInt(String.format("Year of Study (1-%d): ", duration), 1, duration);
+
+		System.out.println("1. Autumn");
+		System.out.println("2. Spring");
+		int termChoice = Input.getInt("Choice: ");
+		Term term = termChoice == 1 ? Term.AUTUMN : Term.SPRING;
+
+		programme.addModule(module.getCode(), year, term);
 	}
 }
