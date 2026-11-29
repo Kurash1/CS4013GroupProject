@@ -32,13 +32,15 @@ public class UsersMenu implements IMenu {
 	}
 
 	private void ListUsers() {
+		System.out.println();
 		for (IUser user : IUser.users.values()) {
-			System.out.println(user.toString());
+			System.out.println(user.getUsername());
 		}
 	}
 
 	private void ViewUser() {
 		IUser user = Input.getUser();
+		System.out.println();
 		System.out.println(user);
 	}
 
@@ -46,9 +48,12 @@ public class UsersMenu implements IMenu {
 		System.out.println("1. Student");
 		System.out.println("2. Faculty");
 		System.out.println("3. Admin");
-		int choice = Input.getInt("Choice: ", 1, 3);
+		System.out.println("0. Exit");
+		int choice = Input.getInt("Choice: ", 0, 3);
 
-		if (choice == 1)
+		if (choice == 0)
+			return;
+		else if (choice == 1)
 			NewStudentUser();
 		else if (choice == 2)
 			NewFacultyUser();

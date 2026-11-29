@@ -68,6 +68,6 @@ public class FacultyUser implements IUser {
 
 	@Override
 	public String toString() {
-		return String.format("faculty-user: (username: %s, department: %s)", username, department);
+		return String.format("FacultyUser:\n\tUsername: %s\n\tDepartment: %s", username, department);
 	}
 }

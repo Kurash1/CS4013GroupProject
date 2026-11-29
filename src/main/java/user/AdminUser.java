@@ -63,6 +63,6 @@ public class AdminUser implements IUser {
 
 	@Override
 	public String toString() {
-		return String.format("admin-user: (username: %s)", username);
+		return String.format("AdminUser\n\tUsername: %s", username);
 	}
 }

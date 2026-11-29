@@ -1,8 +1,11 @@
 package uni;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
 
+import db.CSVField;
+import db.CSVWriter;
 import view.*;
 
 /**
@@ -20,13 +23,17 @@ public class Department {
 
 	public Department(String name) {
 		this.name = name;
-		this.programmeCodes = new ArrayList<>();
-		this.moduleCodes = new ArrayList<>();
+		this.programmeCodes = new ArrayList<String>();
+		this.moduleCodes = new ArrayList<String>();
 		departments.put(name, this);
 	}
 
 	public static Department getDepartment(String name) {
 		return departments.getOrDefault(name, null);
+	}
+
+	public static Collection<Department> getDepartments() {
+		return departments.values();
 	}
 
 	// Gets the department name.
@@ -67,6 +74,26 @@ public class Department {
 		return "Exam Board - " + name + "\n" + "Student: " + studentID + "\n" + "QCA: "
 				+ String.format("%.2f", qca) + "\n" + "Decision: " + progression.getStatus() + "\n"
 				+ "Reason: " + progression.getReason();
+	}
+
+	public static void serialize(CSVWriter writer) {
+		for (Department department : departments.values()) {
+			writer.startObject("department");
+			writer.writeString(department.name);
+			writer.writeArrayList(department.programmeCodes);
+			writer.writeArrayList(department.moduleCodes);
+			writer.endObject();
+		}
+	}
+
+	public static void deserialize(CSVField field) {
+		if (field.getType().equals("department") == false)
+			return;
+
+		String name = field.getString(0);
+		Department department = new Department(name);
+		department.programmeCodes = field.getArrayList(1);
+		department.moduleCodes = field.getArrayList(2);
 	}
 
 	@Override

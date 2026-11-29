@@ -15,6 +15,7 @@ public class App {
 
 		while (running) {
 			menu.Open();
+			System.out.println();
 		}
 
 		CSVDatabase.serialize();

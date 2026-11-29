@@ -1,6 +1,7 @@
 package db;
 
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Base64;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
@@ -34,5 +35,17 @@ public class CSVField {
 
 	public SecretKey getKey(int index) {
 		return new SecretKeySpec(getBytes(index), "AES");
+	}
+
+	public ArrayList<String> getArrayList(int index) {
+		String field = fields[index + 1];
+		String[] values = field.split(",");
+		ArrayList<String> arr = new ArrayList<String>();
+
+		for (String value : values) {
+			arr.add(value);
+		}
+
+		return arr;
 	}
 }

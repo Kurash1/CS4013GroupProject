@@ -1,6 +1,7 @@
 package db;
 
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Base64;
 import javax.crypto.SecretKey;
 
@@ -40,6 +41,17 @@ public class CSVWriter {
 
 	public void writeKey(SecretKey key) {
 		writeBytes(key.getEncoded());
+	}
+
+	public void writeArrayList(ArrayList<String> arr) {
+		builder.append(";");
+		boolean first = true;
+		for (String value : arr) {
+			if (first == false)
+				builder.append(",");
+			builder.append(value);
+			first = false;
+		}
 	}
 
 	public String construct() {

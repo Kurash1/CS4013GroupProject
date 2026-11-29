@@ -8,6 +8,8 @@ import sec.PasswordEncryption;
 import ui.*;
 
 public interface IUser {
+	public String getUsername();
+
 	public byte[] getPasswordHashed();
 
 	public SecretKey getPasswordSalt();

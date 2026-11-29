@@ -72,6 +72,6 @@ public class StudentUser implements IUser {
 
 	@Override
 	public String toString() {
-		return String.format("student-user: (username: %s, student-id: %s)", username, student);
+		return String.format("StudentUser\n\tUsername: %s\n\tStudentID: %s", username, student);
 	}
 }
