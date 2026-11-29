@@ -2,6 +2,8 @@ package uni;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
+
 import db.*;
 import uni.programmes.*;;
 
@@ -36,14 +38,14 @@ public abstract class Programme {
 	public static final String NOT_ELIGIBLE = "Not eligible for award";
 
 	// Shared by all programmes (static).
-	private static ArrayList<Programme> programmes = new ArrayList<>();
+	public static HashMap<String, Programme> programmes = new HashMap<>();
 
 	private String code;
 	private String title;
 	private String type;
-	private Department department;
+	private String department;
 	private int durationYears;
-	private ArrayList<ProgrammeModule> modules = new ArrayList<>();
+	private HashMap<String, ProgrammeModule> modules = new HashMap<>();
 
 	/**
 	 * Creates a programme without any modules. This is only used by subclasses.
@@ -56,7 +58,7 @@ public abstract class Programme {
 	 * @throws IllegalArgumentException if a value is invalid or the code is
 	 *                                  already used
 	 */
-	protected Programme(String code, String title, String type, Department department,
+	protected Programme(String code, String title, String type, String department,
 			int durationYears) {
 		if (code == null || code.trim().isEmpty() || title == null || title.trim().isEmpty()) {
 			throw new IllegalArgumentException("Programme code and title are required");
@@ -67,7 +69,7 @@ public abstract class Programme {
 		if (durationYears < 1 || durationYears > 8) {
 			throw new IllegalArgumentException("Duration must be between 1 and 8 years");
 		}
-		if (find(code) != null) {
+		if (programmes.containsKey(code)) {
 			throw new IllegalArgumentException("Programme already exists: " + code);
 		}
 		this.code = code.trim().toUpperCase();
@@ -75,7 +77,7 @@ public abstract class Programme {
 		this.type = type;
 		this.department = department;
 		this.durationYears = durationYears;
-		programmes.add(this);
+		programmes.put(code, this);
 	}
 
 	/** @return the name of the award, e.g. "Bachelor's Degree" */
@@ -142,17 +144,17 @@ public abstract class Programme {
 	 * @throws IllegalArgumentException if a value is missing, the year is invalid
 	 *                                  or the module is already added
 	 */
-	public void addModule(Module module, int yearOfStudy, Term term) {
+	public void addModule(String module, int yearOfStudy, Term term) {
 		// The ProgrammeModule constructor checks for missing values.
 		ProgrammeModule entry = new ProgrammeModule(module, yearOfStudy, term);
 		if (yearOfStudy > durationYears) {
 			throw new IllegalArgumentException("Year of study must be between 1 and "
 					+ durationYears);
 		}
-		if (findModule(module.getCode()) != null) {
-			throw new IllegalArgumentException(module.getCode() + " is already in " + code);
+		if (modules.containsKey(module)) {
+			throw new IllegalArgumentException(module + " is already in " + code);
 		}
-		modules.add(entry);
+		modules.put(module, entry);
 	}
 
 	/**
@@ -162,17 +164,12 @@ public abstract class Programme {
 	 * @return the entry, or null if the module is not on this programme
 	 */
 	public ProgrammeModule findModule(String moduleCode) {
-		for (ProgrammeModule pm : modules) {
-			if (pm.getModule().getCode().equalsIgnoreCase(moduleCode)) {
-				return pm;
-			}
-		}
-		return null;
+		return modules.getOrDefault(moduleCode, null);
 	}
 
 	/** @return a copy of the list of module entries */
-	public ArrayList<ProgrammeModule> getModules() {
-		return new ArrayList<>(modules);
+	public HashMap<String, ProgrammeModule> getModules() {
+		return new HashMap<String, ProgrammeModule>(modules);
 	}
 
 	/** @return the programme code */
@@ -192,7 +189,7 @@ public abstract class Programme {
 
 	/** @return the department */
 	public Department getDepartment() {
-		return department;
+		return Department.getDepartment(department);
 	}
 
 	/** @return how many years the programe lasts */
@@ -200,32 +197,13 @@ public abstract class Programme {
 		return durationYears;
 	}
 
-	/**
-	 * Search for a programme by its code, ignoring case.
-	 *
-	 * @param code programme code
-	 * @return the programme, or null if it does not exist
-	 */
-	public static Programme find(String code) {
-		if (code == null) {
-			return null;
-		}
-		for (Programme p : programmes) {
-			if (p.code.equalsIgnoreCase(code.trim())) {
-				return p;
-			}
-		}
-		return null;
-	}
-
-	/** @return a copy of all the programmes in the lists */
-	public static ArrayList<Programme> all() {
-		return new ArrayList<>(programmes);
-	}
-
 	/** Removes all programmes. Used before reloading and by the tests. */
 	public static void clearAll() {
 		programmes.clear();
+	}
+
+	public static Programme getProgramme(String code) {
+		return programmes.getOrDefault(code, null);
 	}
 
 	/**
@@ -234,16 +212,16 @@ public abstract class Programme {
 	 * @param writer the group's CSV writer
 	 */
 	public static void serialize(CSVWriter writer) {
-		for (Programme p : programmes) {
+		for (Programme p : programmes.values()) {
 			writer.startObject("programme");
 			writer.writeString(p.type);
 			writer.writeString(p.code);
 			writer.writeString(p.title);
-			writer.writeString(p.department.getName());
+			writer.writeString(p.department);
 			writer.writeInt(p.durationYears);
 			writer.writeString(String.valueOf(p.isStructured()));
 			writer.endObject();
-			for (ProgrammeModule pm : p.modules) {
+			for (ProgrammeModule pm : p.modules.values()) {
 				writer.startObject("programmeModule");
 				writer.writeString(p.code);
 				writer.writeString(pm.getModule().getCode());
@@ -267,40 +245,36 @@ public abstract class Programme {
 	 *                                  or module that does not exist
 	 *                                  programme or module
 	 */
-	public static void deserialize(CSVField field, HashMap<String, Department> departments) {
+	public static void deserialize(CSVField field) throws Exception {
 		if (field.getType().equals("programme")) {
-			loadProgramme(field, departments);
+			loadProgramme(field);
 		} else if (field.getType().equals("programmeModule")) {
 			loadEntry(field);
 		}
 	}
 
-	private static void loadProgramme(CSVField field,
-			HashMap<String, Department> departments) {
+	private static void loadProgramme(CSVField field) throws Exception {
 		String type = field.getString(0);
 		String code = field.getString(1);
 		String departmentName = field.getString(3);
 
-		Department department = departments.get(departmentName);
-		if (department == null) {
-			department = new Department(departmentName);
-			departments.put(departmentName, department);
-		}
+		Department department = Department.getDepartment(departmentName);
+		if (department == null)
+			throw new Exception();
 
-		programmes.remove(find(code)); // replace it if already loaded
-		create(type, code, field.getString(2), department, field.getInt(4),
+		create(type, code, field.getString(2), department.getName(), field.getInt(4),
 				Boolean.parseBoolean(field.getString(5)));
 		department.addProgramme(code);
 	}
 
 	private static void loadEntry(CSVField field) {
-		Programme programme = find(field.getString(0));
+		Programme programme = getProgramme(field.getString(0));
 		Module module = Module.getModule(field.getString(1));
 		if (programme == null || module == null) {
 			throw new IllegalArgumentException("Unknown programme or module: "
 					+ field.getString(0) + " " + field.getString(1));
 		}
-		programme.addModule(module, field.getInt(2), Term.valueOf(field.getString(3)));
+		programme.addModule(module.getCode(), field.getInt(2), Term.valueOf(field.getString(3)));
 	}
 
 	/**
@@ -317,7 +291,7 @@ public abstract class Programme {
 	 * @throws IllegalArgumentException if the type or a value is invalid
 	 */
 	public static Programme create(String type, String code, String title,
-			Department department, int durationYears,
+			String department, int durationYears,
 			boolean structured) {
 		if ("UNDERGRADUATE".equals(type)) {
 			return new UndergraduateProgramme(code, title, department, durationYears);

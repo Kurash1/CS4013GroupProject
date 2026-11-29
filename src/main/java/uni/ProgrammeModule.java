@@ -9,7 +9,7 @@ package uni;
  */
 public class ProgrammeModule {
 
-	private final Module module;
+	private final String module;
 	private final int yearOfStudy;
 	private final Term term;
 
@@ -22,7 +22,7 @@ public class ProgrammeModule {
 	 * @throws IllegalArgumentException if a value is missing or the year is
 	 *                                  less than 1
 	 */
-	public ProgrammeModule(Module module, int yearOfStudy, Term term) {
+	public ProgrammeModule(String module, int yearOfStudy, Term term) {
 		if (module == null || term == null) {
 			throw new IllegalArgumentException("Module and semester are required");
 		}
@@ -36,7 +36,7 @@ public class ProgrammeModule {
 
 	/** @return the module */
 	public Module getModule() {
-		return module;
+		return Module.getModule(module);
 	}
 
 	/** @return the year of study */

@@ -23,6 +23,7 @@ public class AdminMenu implements IMenu {
 		} else if (choice == 2) {
 			App.menu = new DepartmentsMenu();
 		} else if (choice == 3) {
+			App.menu = new ProgrammesMenu();
 		} else if (choice == 4) {
 		}
 	}

@@ -3,6 +3,7 @@ package ui;
 import app.App;
 import uni.Department;
 import uni.Module;
+import uni.Programme;
 import uni.Student;
 import user.IUser;
 
@@ -89,5 +90,18 @@ public class Input {
 		} while (department == null);
 
 		return department;
+	}
+
+	public static Programme getProgramme() {
+		Programme programme = null;
+
+		do {
+			String departmentName = getString("Programme code: ");
+			programme = Programme.getProgramme(departmentName);
+			if (programme == null)
+				System.out.println("No programme with that code exists");
+		} while (programme == null);
+
+		return programme;
 	}
 }

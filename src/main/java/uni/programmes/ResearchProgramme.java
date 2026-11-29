@@ -26,7 +26,7 @@ public class ResearchProgramme extends Programme {
 	 * @throws IllegalArgumentException if a value is invalid, or a research
 	 *                                  master's is marked as structured
 	 */
-	public ResearchProgramme(String code, String title, String type, Department department,
+	public ResearchProgramme(String code, String title, String type, String department,
 			int durationYears, boolean structured) {
 		super(code, title, checkType(type, structured), department, durationYears);
 		this.structured = structured;

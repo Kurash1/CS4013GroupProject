@@ -21,7 +21,7 @@ public class PostgraduateProgramme extends Programme {
 	 * @throws IllegalArgumentException if a value is invalid
 	 */
 	public PostgraduateProgramme(String code, String title, String type,
-			Department department, int durationYears) {
+			String department, int durationYears) {
 		super(code, title, checkType(type), department, durationYears);
 	}
 

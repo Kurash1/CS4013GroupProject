@@ -18,7 +18,7 @@ public class UndergraduateProgramme extends Programme {
 	 * @param durationYears length in years
 	 * @throws IllegalArgumentException if a value is invalid
 	 */
-	public UndergraduateProgramme(String code, String title, Department department,
+	public UndergraduateProgramme(String code, String title, String department,
 			int durationYears) {
 		super(code, title, "UNDERGRADUATE", department, durationYears);
 	}

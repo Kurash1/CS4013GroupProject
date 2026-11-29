@@ -19,7 +19,7 @@ public class Department {
 	private ArrayList<String> programmeCodes;
 	private ArrayList<String> moduleCodes;
 
-	private static HashMap<String, Department> departments = new HashMap<String, Department>();
+	public static HashMap<String, Department> departments = new HashMap<String, Department>();
 
 	public Department(String name) {
 		this.name = name;

@@ -41,6 +41,8 @@ public class DepartmentsMenu implements IMenu {
 
 	private void NewDepartment() throws Exception {
 		String name = Input.getString("Name: ");
+		while (Department.departments.containsKey(name))
+			name = Input.getString("A department with that name already exists, try again.\nName: ");
 
 		new Department(name);
 	}
