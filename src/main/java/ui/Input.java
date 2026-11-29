@@ -1,6 +1,8 @@
 package ui;
 
 import app.App;
+import uni.Module;
+import uni.Student;
 import user.IUser;
 
 public class Input {
@@ -40,12 +42,38 @@ public class Input {
 		IUser user = null;
 
 		do {
-			String username = getString("Enter your Username: ");
+			String username = getString("Username: ");
 			user = IUser.getUser(username);
 			if (user == null)
 				System.out.println("No user with that username exists");
 		} while (user == null);
 
 		return user;
+	}
+
+	public static Student getStudent() {
+		Student student = null;
+
+		do {
+			String studentID = getString("Student ID: ");
+			student = Student.getStudent(studentID);
+			if (student == null)
+				System.out.println("No student with that id exists");
+		} while (student == null);
+
+		return student;
+	}
+
+	public static Module getModule() {
+		Module module = null;
+
+		do {
+			String moduleCode = getString("Module Code: ");
+			module = Module.getModule(moduleCode);
+			if (module == null)
+				System.out.println("No module with that code exists");
+		} while (module == null);
+
+		return module;
 	}
 }

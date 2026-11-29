@@ -1,6 +1,8 @@
 package uni;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+
 import db.*;
 
 /**
@@ -19,9 +21,7 @@ import db.*;
  * @author Mursal Karimzada
  */
 public class Module {
-
-	// Shared by all modules (static).
-	private static ArrayList<Module> modules = new ArrayList<>();
+	private static HashMap<String, Module> modules = new HashMap<String, Module>();
 
 	private String code;
 	private String title;
@@ -49,14 +49,14 @@ public class Module {
 		if (credits < 1 || credits > 60) {
 			throw new IllegalArgumentException("Credits must be between 1 and 60");
 		}
-		if (find(code) != null) {
+		if (getModule(code) != null) {
 			throw new IllegalArgumentException("Module already exists: " + code);
 		}
-		this.code = code.trim().toUpperCase();
+		this.code = code;
 		this.title = title.trim();
 		this.credits = credits;
 		this.passFail = passFail;
-		modules.add(this);
+		modules.put(code, this);
 	}
 
 	// A valid code is 2 to 4 letters followed by 4 digits.
@@ -127,21 +127,8 @@ public class Module {
 	 * @param code module code
 	 * @return the module, or null if there is none
 	 */
-	public static Module find(String code) {
-		if (code == null) {
-			return null;
-		}
-		for (Module m : modules) {
-			if (m.code.equalsIgnoreCase(code.trim())) {
-				return m;
-			}
-		}
-		return null;
-	}
-
-	/** @return a copy of the list of all modules */
-	public static ArrayList<Module> all() {
-		return new ArrayList<>(modules);
+	public static Module getModule(String code) {
+		return modules.getOrDefault(code, null);
 	}
 
 	/** Forgets all modules. Used before reloading and by the tests. */
@@ -155,7 +142,7 @@ public class Module {
 	 * @param writer the group's CSV writer
 	 */
 	public static void serialize(CSVWriter writer) {
-		for (Module m : modules) {
+		for (Module m : modules.values()) {
 			writer.startObject("module");
 			writer.writeString(m.code);
 			writer.writeString(m.title);
@@ -181,7 +168,6 @@ public class Module {
 			return;
 		}
 		String code = field.getString(0);
-		modules.remove(find(code));
 		Module module = new Module(code, field.getString(1), field.getInt(2),
 				Boolean.parseBoolean(field.getString(3)));
 		String lecturer = field.getString(4);

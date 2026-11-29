@@ -36,56 +36,30 @@ public class FacultyMenu implements IMenu {
 
 	// Runs the menu until the user chooses to exit.
 	public void Open() {
-		boolean running = true;
-		while (running) {
-			System.out.println("\n=== Faculty Menu ===");
-			System.out.println("1. Record module result");
-			System.out.println("2. Show semester QCA");
-			System.out.println("3. Show progression status");
-			System.out.println("4. Show award classification");
-			System.out.println("5. Hold exam board");
-			System.out.println("0. Exit");
-			int choice = Input.getInt("Choice: ", 0, 5);
+		System.out.println("===== Faculty Menu =====");
+		System.out.println("1. Record module result");
+		System.out.println("2. Show semester QCA");
+		System.out.println("3. Show progression status");
+		System.out.println("4. Show award classification");
+		System.out.println("5. Hold exam board");
+		System.out.println("0. Exit");
+		int choice = Input.getInt("Choice: ", 0, 5);
 
-			if (choice == 1) {
-				recordResult();
-			} else if (choice == 2) {
-				showSemesterQca();
-			} else if (choice == 3) {
-				showProgression();
-			} else if (choice == 4) {
-				showAward();
-			} else if (choice == 5) {
-				holdExamBoard();
-			} else if (choice == 0) {
-				App.menu = new LoginMenu();
-				running = false;
-			} else {
-				System.out.println("Invalid choice.");
-			}
+		if (choice == 1) {
+			App.menu = new RecordResultMenu(department);
+		} else if (choice == 2) {
+			App.menu = new RecordResultMenu(department);
+		} else if (choice == 3) {
+			App.menu = new ProgressionStatusMenu(department);
+		} else if (choice == 4) {
+			App.menu = new AwardClassificationMenu(department);
+		} else if (choice == 5) {
+			App.menu = new HoldExamBoardMenu(department);
+		} else if (choice == 0) {
+			App.menu = new MainMenu();
+		} else {
+			System.out.println("Invalid choice.");
 		}
-	}
-
-	private String readText(String prompt) {
-		System.out.print(prompt);
-		return App.input.nextLine().trim();
-	}
-
-	private void recordResult() {
-		Result r = new Result();
-		r.studentID = readText("Student ID: ");
-		r.moduleCode = readText("Module code: ");
-		r.semester = Input.getInt("Semester (1 or 2): ", 1, 2);
-		r.credits = Input.getInt("Module credits: ");
-		r.percentage = Input.getInt("Percentage (0-100): ", 0, 100);
-
-		if (!Grades.isValidPercentage(r.percentage) || r.credits <= 0) {
-			System.out.println("Invalid percentage or credits. Result not saved.");
-			return;
-		}
-		results.add(r);
-		System.out.println("Saved: " + r.moduleCode + " -> " + Grades.getLetterGrade(r.percentage) + " (QPV "
-				+ Grades.getQpv(r.percentage) + ")");
 	}
 
 	// Collects marks and credits of a student. semester 0 = all semesters.
@@ -99,7 +73,7 @@ public class FacultyMenu implements IMenu {
 	}
 
 	private void showSemesterQca() {
-		String id = readText("Student ID: ");
+		String id = Input.getString("Student ID: ");
 		int semester = Input.getInt("Semester: ");
 		ArrayList<Double> marks = new ArrayList<>();
 		ArrayList<Integer> credits = new ArrayList<>();
@@ -112,7 +86,7 @@ public class FacultyMenu implements IMenu {
 	}
 
 	private void showProgression() {
-		String id = readText("Student ID: ");
+		String id = Input.getString("Student ID: ");
 		ArrayList<Double> marks = new ArrayList<>();
 		ArrayList<Integer> credits = new ArrayList<>();
 		collect(id, 0, marks, credits);
@@ -128,7 +102,7 @@ public class FacultyMenu implements IMenu {
 	}
 
 	private void showAward() {
-		String id = readText("Student ID: ");
+		String id = Input.getString("Student ID: ");
 		ArrayList<Double> marks = new ArrayList<>();
 		ArrayList<Integer> credits = new ArrayList<>();
 		collect(id, 0, marks, credits);
@@ -136,12 +110,13 @@ public class FacultyMenu implements IMenu {
 			System.out.println("No results found.");
 			return;
 		}
-		AwardClassification award = new AwardClassification(Grades.calculateQCA(marks, credits));
-		System.out.println(award);
+		// HoldExamBoardMenu award = new HoldExamBoardMenu(Grades.calculateQCA(marks,
+		// credits));
+		// System.out.println(award);
 	}
 
 	private void holdExamBoard() {
-		String id = readText("Student ID: ");
+		String id = Input.getString("Student ID: ");
 		ArrayList<Double> marks = new ArrayList<>();
 		ArrayList<Integer> credits = new ArrayList<>();
 		collect(id, 0, marks, credits);

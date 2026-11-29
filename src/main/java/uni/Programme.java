@@ -295,7 +295,7 @@ public abstract class Programme {
 
 	private static void loadEntry(CSVField field) {
 		Programme programme = find(field.getString(0));
-		Module module = Module.find(field.getString(1));
+		Module module = Module.getModule(field.getString(1));
 		if (programme == null || module == null) {
 			throw new IllegalArgumentException("Unknown programme or module: "
 					+ field.getString(0) + " " + field.getString(1));
