@@ -52,11 +52,11 @@ public class Module {
 		if (getModule(code) != null) {
 			throw new IllegalArgumentException("Module already exists: " + code);
 		}
-		this.code = code;
+		this.code = code.trim().toUpperCase();
 		this.title = title.trim();
 		this.credits = credits;
 		this.passFail = passFail;
-		modules.put(code, this);
+		modules.put(this.code, this);
 	}
 
 	// A valid code is 2 to 4 letters followed by 4 digits.
@@ -128,7 +128,10 @@ public class Module {
 	 * @return the module, or null if there is none
 	 */
 	public static Module getModule(String code) {
-		return modules.getOrDefault(code, null);
+		if (code == null) {
+			return null;
+		}
+		return modules.getOrDefault(code.trim().toUpperCase(), null);
 	}
 
 	/** Forgets all modules. Used before reloading and by the tests. */
@@ -170,7 +173,11 @@ public class Module {
 		String code = field.getString(0);
 		Module module = new Module(code, field.getString(1), field.getInt(2),
 				Boolean.parseBoolean(field.getString(3)));
-		module.lecturer = field.getString(4);
+		// An empty value means the module was saved without a lecturer.
+		String lecturer = field.getString(4);
+		if (!lecturer.isEmpty()) {
+			module.lecturer = lecturer;
+		}
 	}
 
 	/** @return e.g. "CS4013 Object Oriented Development (6 credits)" */

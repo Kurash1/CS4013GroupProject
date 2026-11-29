@@ -66,10 +66,13 @@ public abstract class Programme {
 		if (department == null) {
 			throw new IllegalArgumentException("Department is required");
 		}
+		if (Department.getDepartment(department) == null) {
+			throw new IllegalArgumentException("No such department: " + department);
+		}
 		if (durationYears < 1 || durationYears > 8) {
 			throw new IllegalArgumentException("Duration must be between 1 and 8 years");
 		}
-		if (programmes.containsKey(code)) {
+		if (getProgramme(code) != null) {
 			throw new IllegalArgumentException("Programme already exists: " + code);
 		}
 		this.code = code.trim().toUpperCase();
@@ -77,7 +80,7 @@ public abstract class Programme {
 		this.type = type;
 		this.department = department;
 		this.durationYears = durationYears;
-		programmes.put(code, this);
+		programmes.put(this.code, this);
 	}
 
 	/** @return the name of the award, e.g. "Bachelor's Degree" */
@@ -151,10 +154,14 @@ public abstract class Programme {
 			throw new IllegalArgumentException("Year of study must be between 1 and "
 					+ durationYears);
 		}
-		if (modules.containsKey(module)) {
-			throw new IllegalArgumentException(module + " is already in " + code);
+		Module found = Module.getModule(module);
+		if (found == null) {
+			throw new IllegalArgumentException("No such module: " + module);
 		}
-		modules.put(module, entry);
+		if (findModule(module) != null) {
+			throw new IllegalArgumentException(found.getCode() + " is already in " + code);
+		}
+		modules.put(found.getCode(), entry);
 	}
 
 	/**
@@ -164,7 +171,10 @@ public abstract class Programme {
 	 * @return the entry, or null if the module is not on this programme
 	 */
 	public ProgrammeModule findModule(String moduleCode) {
-		return modules.getOrDefault(moduleCode, null);
+		if (moduleCode == null) {
+			return null;
+		}
+		return modules.getOrDefault(moduleCode.trim().toUpperCase(), null);
 	}
 
 	/** @return a copy of the list of module entries */
@@ -203,7 +213,10 @@ public abstract class Programme {
 	}
 
 	public static Programme getProgramme(String code) {
-		return programmes.getOrDefault(code, null);
+		if (code == null) {
+			return null;
+		}
+		return programmes.getOrDefault(code.trim().toUpperCase(), null);
 	}
 
 	/**
