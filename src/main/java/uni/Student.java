@@ -22,7 +22,7 @@ public class Student {
 	private String correspondenceAddress;
 	private String phoneNumber;
 
-	private static HashMap<String, Student> students = new HashMap<String, Student>();
+	public static HashMap<String, Student> students = new HashMap<String, Student>();
 
 	/**
 	 * Creates a Student instance and initialises its supplied references or values.

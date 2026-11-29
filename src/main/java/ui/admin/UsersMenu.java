@@ -62,14 +62,20 @@ public class UsersMenu implements IMenu {
 	}
 
 	private void NewStudentUser() throws Exception {
-		String username = Input.getString("Username: ");
-		while (IUser.users.containsKey(username))
-			username = Input.getString("A user with that username already exists, try again.\nUsername: ");
+		String studentID = Input.getString("StudentID: ");
+		while (IUser.users.containsKey(studentID))
+			studentID = Input.getString("A user with that username already exists, try again.\nUsername: ");
+		String firstName = Input.getString("First Name: ");
+		String lastName = Input.getString("Last Name: ");
+		String email = Input.getString("Email: ");
+		String termTimeAddress = Input.getString("Term Time Address: ");
+		String correspondenceAddress = Input.getString("Correspondence Address: ");
+		String phoneNumber = Input.getString("Phone Number: ");
 
-		Student student = Input.getStudent();
 		String password = Input.getString("Password: ");
 
-		new StudentUser(username, password, student.getStudentID());
+		new Student(firstName, lastName, studentID, email, termTimeAddress, correspondenceAddress, phoneNumber);
+		new StudentUser(studentID, password, studentID);
 	}
 
 	private void NewFacultyUser() throws Exception {
