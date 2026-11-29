@@ -19,7 +19,7 @@ public class FacultyUser implements IUser {
 		users.put(username, this);
 	}
 
-	public FacultyUser(String department, String username, String password) throws Exception {
+	public FacultyUser(String username, String password, String department) throws Exception {
 		this.department = department;
 		this.username = username;
 		SecretKey key = PasswordEncryption.getNewKey();
@@ -64,5 +64,10 @@ public class FacultyUser implements IUser {
 		user.department = field.getString(1);
 		user.passwordHashed = field.getBytes(2);
 		user.passwordSalt = field.getKey(3);
+	}
+
+	@Override
+	public String toString() {
+		return String.format("faculty-user: (username: %s, department: %s)", username, department);
 	}
 }

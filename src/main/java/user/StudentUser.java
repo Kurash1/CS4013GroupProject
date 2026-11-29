@@ -69,4 +69,9 @@ public class StudentUser implements IUser {
 		user.passwordSalt = field.getKey(2);
 		user.student = field.getString(3);
 	}
+
+	@Override
+	public String toString() {
+		return String.format("student-user: (username: %s, student-id: %s)", username, student);
+	}
 }

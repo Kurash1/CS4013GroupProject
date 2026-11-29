@@ -5,6 +5,7 @@ import javax.crypto.SecretKey;
 import db.*;
 import sec.PasswordEncryption;
 import ui.*;
+import ui.admin.AdminMenu;
 
 public class AdminUser implements IUser {
 	public String username;
@@ -37,7 +38,7 @@ public class AdminUser implements IUser {
 	}
 
 	public IMenu getMenu() {
-		return new LoginMenu();
+		return new AdminMenu();
 	}
 
 	public static void serialize(CSVWriter writer) {
@@ -58,5 +59,10 @@ public class AdminUser implements IUser {
 		AdminUser user = new AdminUser(field.getString(0));
 		user.passwordHashed = field.getBytes(1);
 		user.passwordSalt = field.getKey(2);
+	}
+
+	@Override
+	public String toString() {
+		return String.format("admin-user: (username: %s)", username);
 	}
 }

@@ -1,6 +1,7 @@
 package ui;
 
 import app.App;
+import uni.Department;
 import uni.Module;
 import uni.Student;
 import user.IUser;
@@ -75,5 +76,18 @@ public class Input {
 		} while (module == null);
 
 		return module;
+	}
+
+	public static Department getDepartment() {
+		Department department = null;
+
+		do {
+			String departmentName = getString("Department Full Name: ");
+			department = Department.getDepartment(departmentName);
+			if (department == null)
+				System.out.println("No department with that name exists");
+		} while (department == null);
+
+		return department;
 	}
 }
