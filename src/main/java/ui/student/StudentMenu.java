@@ -6,28 +6,36 @@ import view.ResultsSummary;
 import ui.*;
 
 /**
- * Provides a command-line student menu using permissions obtained from Login.
- * Registration and persistence integration remain pending.
- * 
+ * The main menu of a student. From here the student can see and update their
+ * personal details, see their programme and registered modules, select
+ * optional modules and view their academic transcript.
+ *
+ * @author Annie Kambili Mzembe
  * @see Student
+ * @see PersonalDetailsMenu
+ * @see ProgrammeInformationMenu
+ * @see RegisteredModulesMenu
+ * @see OptionalModulesMenu
+ * @see AcademicTranscriptMenu
  */
-
 public class StudentMenu implements IMenu {
-
+	/** The logged-in student. */
 	private final Student student;
 
 	/**
-	 * Creates the menu and copies the permissions from the supplied login.
-	 * 
-	 * @param student    associated student
-	 * @param transcript student transcript, which may be null
+	 * Creates the menu.
+	 *
+	 * @param student the logged-in student
 	 */
 	public StudentMenu(Student student) {
 		this.student = student;
 	}
 
 	/**
-	 * Displays menu options until logout and reports action failures.
+	 * Shows the options and goes to the menu that the student chooses. Choosing 0
+	 * logs the student out and goes back to the main menu.
+	 *
+	 * @throws Exception if an action of the menu fails
 	 */
 	public void Open() throws Exception {
 		System.out.println("===== STUDENT MENU =====");
