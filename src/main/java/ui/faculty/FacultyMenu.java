@@ -9,20 +9,34 @@ import ui.student.AcademicTranscriptMenu;
 /**
  * Command-line menu for faculty staff. Lets them enter module results and look
  * up semester QCA, progression, award classification and exam board decisions.
- * Results are kept in memory for now; but can be replaced by member 1 or 4 :).
+ * The module results are now stored in {@link uni.Semester}; the private
+ * helper methods at the end of this class work with the old in-memory list and
+ * are not used by the menu any more.
+ *
+ * @author Jesse Ranta
+ * @see RecordResultMenu
+ * @see SemesterQCAMenu
+ * @see ProgressionStatusMenu
+ * @see AwardClassificationMenu
+ * @see HoldExamBoardMenu
  */
 public class FacultyMenu implements IMenu {
+	/** The department of the faculty member, which holds the exam boards. */
 	private Department department;
 
-	/*
+	/**
 	 * Creates the menu.
-	 * Uses as parameter the department that holds the exam boards.
+	 *
+	 * @param department the department that holds the exam boards
 	 */
 	public FacultyMenu(Department department) {
 		this.department = department;
 	}
 
-	// Runs the menu until the user chooses to exit.
+	/**
+	 * Shows the options and goes to the menu that the faculty member chooses.
+	 * Choosing 0 goes back to the main menu.
+	 */
 	public void Open() {
 		System.out.println("===== Faculty Menu =====");
 		System.out.println("1. Record module result");
