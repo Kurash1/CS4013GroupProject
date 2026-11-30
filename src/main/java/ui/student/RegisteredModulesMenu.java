@@ -12,7 +12,7 @@ import uni.Student;
 
 /**
  * Shows the modules a student is registered on. A student is registered on the modules of their programme, so the list comes from the programme's module entries (year of study and semester).
- * Assumption: every module of the programme is compulsory for now, because programmes do not yet mark modules as optional. Optional module selection is handled by OptionalModulesMenu.
+ * The list contains all compulsory modules of the programme plus the optional modules the student selected in OptionalModulesMenu.
  */
 public class RegisteredModulesMenu implements IMenu {
 	private Student student;
@@ -34,19 +34,19 @@ public class RegisteredModulesMenu implements IMenu {
 		}
 
 		System.out.println("Programme: " + programme.getCode() + " " + programme.getTitle());
-		int year = Input.getInt("Year of study (1-" + programme.getDurationYears()
-				+ ", 0 for all years): ", 0, programme.getDurationYears());
+		int year = Input.getInt("Year of study (1-" + programme.getDurationYears() + ", 0 for all years): ", 0, programme.getDurationYears());
 
 		ArrayList<ProgrammeModule> entries = new ArrayList<>();
 		for (ProgrammeModule entry : programme.getModules().values()) {
-			if (year == 0 || entry.getYearOfStudy() == year) {
+			boolean registered = !entry.isOptional()
+					|| student.hasSelectedOptional(entry.getModule().getCode());
+			if (registered && (year == 0 || entry.getYearOfStudy() == year)) {
 				entries.add(entry);
 			}
 		}
 
 		if (entries.isEmpty()) {
-			System.out.println("\nNo registered modules found"
-					+ (year == 0 ? "." : " for year " + year + "."));
+			System.out.println("\nNo registered modules found" + (year == 0 ? "." : " for year " + year + "."));
 			App.menu = new StudentMenu(student);
 			return;
 		}
@@ -63,8 +63,7 @@ public class RegisteredModulesMenu implements IMenu {
 				System.out.println("\n--- Year " + currentYear + " ---");
 			}
 			Module module = entry.getModule();
-			System.out.println(entry.getTerm() + ": " + module
-					+ (module.isPassFail() ? " [Pass/Fail]" : ""));
+			System.out.println(entry.getTerm() + ": " + module + (entry.isOptional() ? " [Optional]" : "") + (module.isPassFail() ? " [Pass/Fail]" : ""));
 			totalCredits += module.getCredits();
 		}
 
