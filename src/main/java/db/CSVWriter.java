@@ -13,7 +13,7 @@ import javax.crypto.SecretKey;
  * stored in the CSV format. It supports writing integers, strings, byte arrays,
  * secret keys, ArrayLists and Maps.
  *
- * @author Annie Kambili Mzembe
+ * @author Jesse Ranta
  */
 public class CSVWriter {
 	/**
