@@ -5,7 +5,20 @@ import ui.IMenu;
 import ui.Input;
 import ui.MainMenu;
 
+/**
+ * The main menu of an administrator. From here the administrator can manage
+ * users, departments, programmes and modules.
+ *
+ * @author Annie Kambili Mzembe
+ * @see UsersMenu
+ * @see DepartmentsMenu
+ * @see ProgrammesMenu
+ * @see ModuleMenu
+ */
 public class AdminMenu implements IMenu {
+	/**
+	 * Shows the options and goes to the menu that the administrator chooses.
+	 */
 	public void Open() {
 		System.out.println("===== ADMIN MENU =====");
 		System.out.println("1. Users");
