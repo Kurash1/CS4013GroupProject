@@ -138,6 +138,9 @@ public abstract class Programme {
 		return false;
 	}
 
+	public void addModule(String module, int yearOfStudy, Term term) {
+		addModule(module, yearOfStudy, term, false);
+	}
 	/**
 	 * Adds a module to the programme.
 	 *
@@ -147,9 +150,9 @@ public abstract class Programme {
 	 * @throws IllegalArgumentException if a value is missing, the year is invalid
 	 *                                  or the module is already added
 	 */
-	public void addModule(String module, int yearOfStudy, Term term) {
+	public void addModule(String module, int yearOfStudy, Term term, boolean optional) {
 		// The ProgrammeModule constructor checks for missing values.
-		ProgrammeModule entry = new ProgrammeModule(module, yearOfStudy, term);
+		ProgrammeModule entry = new ProgrammeModule(module, yearOfStudy, term, optional);
 		if (yearOfStudy > durationYears) {
 			throw new IllegalArgumentException("Year of study must be between 1 and "
 					+ durationYears);
@@ -286,6 +289,7 @@ public abstract class Programme {
 				writer.writeString(pm.getModule().getCode());
 				writer.writeInt(pm.getYearOfStudy());
 				writer.writeString(pm.getTerm().name());
+				writer.writeString(String.valueOf(pm.isOptional()));
 				writer.endObject();
 			}
 		}
@@ -333,7 +337,8 @@ public abstract class Programme {
 			throw new IllegalArgumentException("Unknown programme or module: "
 					+ field.getString(0) + " " + field.getString(1));
 		}
-		programme.addModule(module.getCode(), field.getInt(2), Term.valueOf(field.getString(3)));
+		boolean optional = field.hasField(4) && Boolean.parseBoolean(field.getString(4));
+		programme.addModule(module.getCode(), field.getInt(2), Term.valueOf(field.getString(3)), optional);
 	}
 
 	/**
