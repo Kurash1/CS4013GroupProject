@@ -9,35 +9,39 @@ import uni.Module;
 
 /**
  * Stores student, programme, semester, progression and award references for an
- * academic transcript.
- * 
+ * academic transcript, and generates the transcript as readable text: the
+ * student's details, the programme, the results of each semester, the
+ * cumulative QCA, the progression status and the award.
+ *
+ * @author Annie Kambili Mzembe
+ * @see Student
+ * @see Programme
  * @see Semester
+ * @see Progression
+ * @see AwardClassification
  */
-
 public class Transcript {
 
 	// References to other members’ classes
 
 	// Member 1: Student class
-	// Supplies the student’s personal information.
+	/** The student's personal information. */
 	private Student student;
 
 	// Member 2: Programme class
-	// Supplies programme name, code, department,
-	// programme level, type and duration.
+	/** The programme the student is on: name, code, department, type and duration. */
 	private Programme programme;
 
 	// Member 1: Semester class
-	// Supplies academic year, semester results
-	// and semester QCA.
+	/** The semesters whose results are shown in the transcript. */
 	private List<Semester> semesters;
 
 	// Member 3: Progression class
-	// Supplies the student’s progression status.
+	/** The student's progression decision, which may be null. */
 	private Progression progression;
 
 	// Member 3: AwardClassification class
-	// Supplies the final award and classification.
+	/** The student's final award and classification, which may be null. */
 	private AwardClassification awardClassification;
 
 	// Constructor
@@ -158,15 +162,14 @@ public class Transcript {
 		semesters.add(semester);
 	}
 
-	// Generate transcript
-
 	/**
-	 * Generates a readable transcript after checking student, programme and module
-	 * read permissions. Earned credits remain pending agreed rules.
+	 * Generates a readable transcript with the student's information, the
+	 * programme, the results of every semester added to this transcript, the
+	 * cumulative QCA, the progression status and the award information. Earned
+	 * credits remain pending agreed rules.
 	 * 
-	 * @param permissions caller permissions
 	 * @return formatted academic transcript
-	 * @throws Exception if a required permission check or called operation fails
+	 * @throws Exception if a called operation fails
 	 */
 	public String generateTranscript() throws Exception {
 		StringBuilder transcript = new StringBuilder();
