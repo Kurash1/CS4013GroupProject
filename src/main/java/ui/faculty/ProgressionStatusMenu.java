@@ -9,19 +9,35 @@ import view.Progression;
 import view.ResultsSummary;
 
 /**
- * Lets faculty check whether a student meets the minimum academic standard to progress, for one year of study or for all years together.
+ * Lets faculty check whether a student meets the minimum academic standard to
+ * progress, for one year of study or for all years together.
  *
- * Assumption: the rule in Progression is used (QCA of at least 2.00 and no failed module).
+ * <p>
+ * Assumption: the rule in {@link Progression} is used (QCA of at least 2.00 and
+ * no failed module).
+ * </p>
+ *
+ * @author Belén López Juárez and Jesse Ranta
+ * @see ResultsSummary
+ * @see Progression
  */
 public class ProgressionStatusMenu implements IMenu {
+	/** The department of the faculty member. */
 	private Department department;
 
-	// Creates the menu.
+	/**
+	 * Creates the menu.
+	 *
+	 * @param department the department of the logged-in faculty member
+	 */
 	public ProgressionStatusMenu(Department department) {
 		this.department = department;
 	}
 
-	// Asks for a student and a year, prints the progression status and returns to the faculty menu.
+	/**
+	 * Asks for a student and a year, prints the progression status and returns to
+	 * the faculty menu.
+	 */
 	public void Open() {
 		System.out.println("===== PROGRESSION STATUS =====");
 
