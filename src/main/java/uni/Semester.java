@@ -13,27 +13,40 @@ import java.util.HashMap;
 import view.*;
 
 /**
- * Stores semester information and module percentage results for one student.
- * 
+ * Stores the module percentage results of one student for one semester of one
+ * year of study, and calculates the QCA of that semester. All semesters are
+ * kept in a static list so they can be searched and saved to the CSV file.
+ *
+ * @author Annie Kambili Mzembe
  * @see Student
+ * @see Term
  */
 
 public class Semester {
 
-	// Semester information
+	/** Year of study this semester belongs to, starting at 1. */
 	private int year;
+	/** Semester of the academic year (autumn or spring). */
 	private Term term;
-
-	// Student associated with this semester
+	/** ID of the student these results belong to. */
 	private String studentID;
+	/** Code of the programme the student was on when the results were recorded. */
 	private String programme;
-
-	// Stores each module and its corresponding grade
-	// References Module (Member 2) and Grades (Member 3)
+	/** Percentage result of each module, indexed by module code. */
 	private Map<String, Double> moduleResults;
 
+	/** All semesters of all students. This list is what is saved to the CSV file. */
 	public static ArrayList<Semester> semesters = new ArrayList<>();
 
+	/**
+	 * Searches the semesters for those that match the given values.
+	 *
+	 * @param studentID ID of the student, or null for all students
+	 * @param term      the semester to look for, or {@link Optional#empty()} for
+	 *                  both semesters
+	 * @param year      year of study, or null for all years
+	 * @return the matching semesters, which is empty if there are none
+	 */
 	public static ArrayList<Semester> getSemesters(String studentID, Optional<Term> term, Integer year) {
 		ArrayList<Semester> result = new ArrayList<>();
 
@@ -51,13 +64,14 @@ public class Semester {
 		return result;
 	}
 
-	// Constructor
 	/**
-	 * Creates a semester with an initially empty result map.
-	 * 
-	 * @param semesterName semester name
-	 * @param academicYear academic year
-	 * @param student      associated student
+	 * Creates a semester with an initially empty result map and adds it to the
+	 * list of all semesters.
+	 *
+	 * @param year      year of study, starting at 1
+	 * @param term      the semester of the academic year
+	 * @param student   ID of the associated student
+	 * @param programme code of the student's programme
 	 */
 	public Semester(int year, Term term, String student, String programme) {
 		this.year = year;
@@ -71,18 +85,28 @@ public class Semester {
 
 	// Getters
 
+	/**
+	 * Returns the year of study.
+	 *
+	 * @return year of study, starting at 1
+	 */
 	public int getYear() {
 		return year;
 	}
-
+	
+	/**
+	 * Returns the semester of the academic year.
+	 *
+	 * @return the term of this semester
+	 */
 	public Term getTerm() {
 		return term;
 	}
 
 	/**
 	 * Returns the associated student.
-	 * 
-	 * @return associated student
+	 *
+	 * @return the student, or null if there is no student with the stored ID
 	 */
 	public Student getStudent() {
 		return Student.getStudent(studentID);
@@ -90,8 +114,8 @@ public class Semester {
 
 	/**
 	 * Returns an unmodifiable view of module percentage results.
-	 * 
-	 * @return unmodifiable module result map
+	 *
+	 * @return unmodifiable map from module code to percentage
 	 */
 	public Map<String, Double> getModuleResults() {
 		return Collections.unmodifiableMap(moduleResults);
@@ -99,12 +123,11 @@ public class Semester {
 
 	// Setters
 
-	// Add a module and its corresponding grade
 	/**
 	 * Adds or replaces the percentage result for a module.
-	 * 
+	 *
 	 * @param module module associated with the result
-	 * @param grade  numerical percentage result
+	 * @param grade  numerical percentage result, from 0 to 100
 	 * @throws IllegalArgumentException if the module or grade is null or the
 	 *                                  percentage is invalid
 	 */
@@ -162,13 +185,12 @@ public class Semester {
 		return totalGradePoints / totalCredits;
 	}
 
-	// Display semester information
 	/**
-	 * Returns semester details using permission-protected student names.
-	 * 
-	 * @param permissions caller permissions
+	 * Returns the semester details as readable text: the semester, the year, the
+	 * student's name, the number of modules and the semester QCA.
+	 *
 	 * @return readable semester details
-	 * @throws Exception if a required permission check or called operation fails
+	 * @throws Exception if the details cannot be calculated
 	 */
 	public String displaySemesterDetails() throws Exception {
 
@@ -189,6 +211,13 @@ public class Semester {
 	 * displaying or calculating a student’s academic results.
 	 */
 
+	/**
+	 * Writes all semesters to the CSV file. Each semester becomes one line with
+	 * its year, term, student ID, programme code and module results.
+	 *
+	 * @param writer the CSV writer to write to
+	 */
+
 	public static void serialize(CSVWriter writer) {
 		for (Semester semester : semesters) {
 			writer.startObject("semester");
@@ -200,7 +229,13 @@ public class Semester {
 			writer.endObject();
 		}
 	}
-
+	
+	/**
+	 * Reads one line of the CSV file and, if it is a semester, creates it and
+	 * adds it to the list of semesters. Lines of other types are ignored.
+	 *
+	 * @param field one line of the CSV file
+	 */
 	public static void deserialize(CSVField field) {
 		if (!field.getType().equals("semester"))
 			return;
