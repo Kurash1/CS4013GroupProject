@@ -1,6 +1,5 @@
 package ui.faculty;
 
-import java.util.ArrayList;
 import app.App;
 import uni.*;
 import view.*;
