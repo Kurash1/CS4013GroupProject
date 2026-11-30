@@ -10,21 +10,40 @@ import view.AwardClassification;
 import view.ResultsSummary;
 
 /**
- * Lets faculty see the award a student would receive, based on the cumulative QCA of all the results recorded so far. 
- * The classification rules depend on the type of programme (bachelor's, taught master's, professional doctorate or research), so the decision is made by Programme#classifyAward(double).
+ * Lets faculty see the award a student would receive, based on the cumulative
+ * QCA of all the results recorded so far. The classification rules depend on
+ * the type of programme (bachelor's, taught master's, professional doctorate
+ * or research), so the decision is made by {@link Programme#classifyAward(double)}.
  *
- * Assumptions: the result is only indicative until every year of the programme has results, and a student with failed modules is shown a warning because the award cannot be conferred until those modules are passed. 
- * Discretion bands are only shown for programmes classified by honours grade.
+ * <p>
+ * Assumptions: the result is only indicative until every year of the programme
+ * has results, and a student with failed modules is shown a warning because the
+ * award cannot be conferred until those modules are passed. Discretion bands
+ * are only shown for programmes classified by honours grade.
+ * </p>
+ *
+ * @author Belén López Juárez
+ * @see ResultsSummary
+ * @see Programme
+ * @see AwardClassification
  */
 public class AwardClassificationMenu implements IMenu {
+	/** The department of the faculty member. */
 	private Department department;
 
-	// Creates the menu.
+	/**
+	 * Creates the menu.
+	 *
+	 * @param department the department of the logged-in faculty member
+	 */
 	public AwardClassificationMenu(Department department) {
 		this.department = department;
 	}
 
-	// Asks for a student, prints their award classification and returns to the faculty menu.
+	/**
+	 * Asks for a student, prints their award classification and returns to the
+	 * faculty menu.
+	 */
 	public void Open() {
 		System.out.println("===== AWARD CLASSIFICATION =====");
 
