@@ -4,14 +4,22 @@ import uni.*;
 import user.*;
 import ui.student.StudentMenu;
 
+
 /* INTEGRATION HANDOFF: Member 4 will replace the sample-data startup with authenticated CSV-backed data. */
 /**
- * Provides a temporary demonstration entry point using sample student data and
- * an authenticated demonstration account.
- * 
+ * A temporary demonstration entry point for the student menu. It does not read
+ * the CSV files: it creates a sample department, programme and student and a
+ * demonstration account, checks the login of that account and then opens the
+ * student menu for the sample student.
+ *
+ * <p>
+ * The real entry point of the application is {@link app.App}.
+ * </p>
+ *
+ * @author Annie Kambili Mzembe
  * @see StudentMenu
+ * @see app.App
  */
-
 public class StudentRecordsSimulation {
 
 	/**
