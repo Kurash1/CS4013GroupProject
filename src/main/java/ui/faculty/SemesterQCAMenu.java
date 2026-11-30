@@ -13,16 +13,32 @@ import uni.Student;
 import uni.Term;
 import view.Grades;
 
-// Lets faculty look up the QCA of one semester for a student. It lists the results recorded for that semester (percentage, grade, credits) and then the credit-weighted semester QCA.
+/**
+ * Lets faculty look up the QCA of one semester for a student. It lists the
+ * results recorded for that semester (percentage, grade, credits) and then the
+ * credit-weighted semester QCA.
+ *
+ * @author Belén López Juárez
+ * @see Semester#calculateSemesterQCA()
+ * @see Grades
+ */
 public class SemesterQCAMenu implements IMenu {
+	/** The department of the faculty member. */
 	private Department department;
 
-	// Creates the menu.
+	/**
+	 * Creates the menu.
+	 *
+	 * @param department the department of the logged-in faculty member
+	 */
 	public SemesterQCAMenu(Department department) {
 		this.department = department;
 	}
 
-	// Asks for a student, year and semester, prints the semester QCA and returns to the faculty menu.
+	/**
+	 * Asks for a student, year and semester, prints the semester QCA and returns to
+	 * the faculty menu.
+	 */
 	public void Open() {
 		System.out.println("===== SEMESTER QCA =====");
 
