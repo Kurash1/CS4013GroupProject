@@ -44,8 +44,9 @@ public class FacultyMenu implements IMenu {
 		System.out.println("4. Show award classification");
 		System.out.println("5. Hold exam board");
 		System.out.println("6. View Student Transcript");
+		System.out.println("7. Student Overall QCA");
 		System.out.println("0. Exit");
-		int choice = Input.getInt("Choice: ", 0, 6);
+		int choice = Input.getInt("Choice: ", 0, 7);
 
 		if (choice == 1) {
 			App.menu = new RecordResultMenu(department);
@@ -60,6 +61,10 @@ public class FacultyMenu implements IMenu {
 		} else if (choice == 6) {
 			Student student = Input.getStudent();
 			App.menu = new AcademicTranscriptMenu(student, this);
+		} else if (choice == 7) {
+			Student student = Input.getStudent();
+			ResultsSummary summary = ResultsSummary.of(student.getStudentID(), null);
+			System.out.println(String.format("Student Overall QCA: %.02f", summary.getQca()));
 		} else if (choice == 0) {
 			App.menu = new MainMenu();
 		} else {

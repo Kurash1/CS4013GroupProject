@@ -2,6 +2,7 @@ package ui.student;
 
 import app.App;
 import uni.*;
+import view.ResultsSummary;
 import ui.*;
 
 /**
@@ -35,6 +36,7 @@ public class StudentMenu implements IMenu {
 		System.out.println("3. View Registered Modules");
 		System.out.println("4. Select Optional Modules");
 		System.out.println("5. View Academic Transcript");
+		System.out.println("6. Overall QCA");
 		System.out.println("0. Log Out");
 
 		int choice = Input.getInt("Enter your choice: ", 0, 6);
@@ -57,6 +59,10 @@ public class StudentMenu implements IMenu {
 				break;
 			case 5:
 				App.menu = new AcademicTranscriptMenu(student, this);
+				break;
+			case 6:
+				ResultsSummary summary = ResultsSummary.of(student.getStudentID(), null);
+				System.out.println(String.format("Overall QCA: %.02f", summary.getQca()));
 				break;
 			default:
 				System.out.println("Invalid choice. Please try again.");
