@@ -20,7 +20,10 @@ import user.StudentUser;
  */
 public class CSVDatabase {
 	/**
-	 * serializes all in memory data to the db csv file.
+	 * Serializes all in-memory data and writes it to the db.csv file.
+	 * The data from the user and university classes is written using a CSVWriter.
+	 *
+	 * @throws Exception if writing the database file fails
 	 */
 	public static void serialize() throws Exception {
 		FileWriter csv = new FileWriter("db.csv");
@@ -41,7 +44,10 @@ public class CSVDatabase {
 	}
 
 	/**
-	 * deserializes row by row the db csv file into memory.
+	 * Deserializes the db.csv file row by row and loads the stored data
+	 * into memory using the corresponding classes.
+	 *
+	 * @throws Exception if reading the database file or deserializing its data fails
 	 */
 	public static void deserialize() throws Exception {
 		File csv = new File("db.csv");
