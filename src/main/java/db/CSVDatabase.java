@@ -13,7 +13,15 @@ import user.AdminUser;
 import user.FacultyUser;
 import user.StudentUser;
 
+/**
+ * A class that contains the serialize and deserialize static methods.
+ *
+ * @author Jesse Ranta
+ */
 public class CSVDatabase {
+	/**
+	 * serializes all in memory data to the db csv file.
+	 */
 	public static void serialize() throws Exception {
 		FileWriter csv = new FileWriter("db.csv");
 		CSVWriter writer = new CSVWriter();
@@ -32,6 +40,9 @@ public class CSVDatabase {
 		csv.close();
 	}
 
+	/**
+	 * deserializes row by row the db csv file into memory.
+	 */
 	public static void deserialize() throws Exception {
 		File csv = new File("db.csv");
 		Scanner reader = new Scanner(csv);
