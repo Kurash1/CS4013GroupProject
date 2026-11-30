@@ -14,13 +14,40 @@ import uni.Semester;
 import uni.Student;
 import uni.Term;
 
+/**
+ * Lets a faculty member record the result of a student in a module. The
+ * semester (autumn or spring) comes from the place of the module in the
+ * student's programme. The result is added to the matching {@link Semester} of
+ * the student for that year, which is created if it does not exist yet. If the
+ * student already has a result for the module in that semester, it is
+ * replaced.
+ *
+ * @author Jesse Ranta
+ * @see Semester#addModuleResult(Module, Double)
+ * @see ProgrammeModule
+ * @see FacultyMenu
+ */
 public class RecordResultMenu implements IMenu {
+	/** The department of the faculty member. */
 	private Department department;
 
+	/**
+	 * Creates the menu.
+	 *
+	 * @param department the department of the logged-in faculty member
+	 */
 	public RecordResultMenu(Department department) {
 		this.department = department;
 	}
 
+	/**
+	 * Asks for the student, the module, the year of study and the percentage,
+	 * records the result and returns to the faculty menu.
+	 *
+	 * @throws Exception if the student has more than one semester for the same
+	 *                   year and term, which means the data file is wrong and has
+	 *                   to be fixed by hand
+	 */
 	public void Open() throws Exception {
 		System.out.println("===== RECORDING RESULT =====");
 
