@@ -12,6 +12,7 @@ public class ProgrammeModule {
 	private final String module;
 	private final int yearOfStudy;
 	private final Term term;
+	private final boolean optional;
 
 	/**
 	 * Creates an entry.
@@ -23,6 +24,10 @@ public class ProgrammeModule {
 	 *                                  less than 1
 	 */
 	public ProgrammeModule(String module, int yearOfStudy, Term term) {
+		this(module, yearOfStudy, term, false);
+	}
+	
+	public ProgrammeModule(String module, int yearOfStudy, Term term, boolean optional) {
 		if (module == null || term == null) {
 			throw new IllegalArgumentException("Module and semester are required");
 		}
@@ -32,6 +37,7 @@ public class ProgrammeModule {
 		this.module = module;
 		this.yearOfStudy = yearOfStudy;
 		this.term = term;
+		this.optional = optional;
 	}
 
 	/** @return the module */
@@ -42,6 +48,11 @@ public class ProgrammeModule {
 	/** @return the year of study */
 	public int getYearOfStudy() {
 		return yearOfStudy;
+	}
+	
+	/** @return optional module*/
+	public boolean isOptional() {
+		return optional;
 	}
 
 	/** @return the semester */
