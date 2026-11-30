@@ -5,17 +5,34 @@ import ui.IMenu;
 import ui.Input;
 import uni.Student;
 
+/**
+ * Shows a student their personal details and lets them update any of them.
+ *
+ * @author Jesse Ranta
+ * @see uni.Student
+ * @see StudentMenu
+ */
 public class PersonalDetailsMenu implements IMenu {
+	/**
+	 * The logged-in student.
+	 */
 	private Student student;
 
+	/**
+	 * Creates the menu.
+	 *
+	 * @param student the logged-in student
+	 */
 	public PersonalDetailsMenu(Student student) {
 		this.student = student;
 	}
 
 	/**
-	 * Displays personal details and allows for updating them.
-	 * 
-	 * @throws Exception called operation fails
+	 * Displays the personal details and allows the student to update them. After
+	 * one field is updated the details are shown again; choosing 0 returns to the
+	 * student menu.
+	 *
+	 * @throws Exception if a called operation fails
 	 */
 	public void Open() throws Exception {
 		System.out.println("===== PERSONAL DETAILS =====");
