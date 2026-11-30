@@ -48,7 +48,7 @@ public class FacultyMenu implements IMenu {
 		if (choice == 1) {
 			App.menu = new RecordResultMenu(department);
 		} else if (choice == 2) {
-			App.menu = new RecordResultMenu(department);
+			App.menu = new SemesterQCAMenu(department);
 		} else if (choice == 3) {
 			App.menu = new ProgressionStatusMenu(department);
 		} else if (choice == 4) {
