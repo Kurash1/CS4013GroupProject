@@ -5,7 +5,20 @@ import ui.IMenu;
 import ui.Input;
 import uni.Department;
 
+/**
+ * Menu for administrators to list, view, rename and create departments, and
+ * to add modules and existing programmes to a department.
+ *
+ * @author Annie Kambili Mzembe
+ * @see uni.Department
+ * @see AdminMenu
+ */
 public class DepartmentsMenu implements IMenu {
+	/**
+	 * Shows the options and carries out the one that the administrator chooses.
+	 *
+	 * @throws Exception if an action of the menu fails
+	 */
 	public void Open() throws Exception {
 		System.out.println("===== DEPARTMENTS MENU =====");
 		System.out.println("1. List Departments");
@@ -26,6 +39,9 @@ public class DepartmentsMenu implements IMenu {
 		}
 	}
 
+	/**
+	 * Prints the name of every department.
+	 */
 	private void ListDepartments() {
 		System.out.println();
 		for (Department department : Department.getDepartments()) {
@@ -33,6 +49,11 @@ public class DepartmentsMenu implements IMenu {
 		}
 	}
 
+	/**
+	 * Shows one department and lets the administrator add a module, register an
+	 * existing programme or rename it. A programme can only be registered in the
+	 * department it belongs to.
+	 */
 	private void ViewDepartment() {
 		Department department = Input.getDepartment();
 		System.out.println();
@@ -61,6 +82,12 @@ public class DepartmentsMenu implements IMenu {
 		}
 	}
 
+	/**
+	 * Creates a department. It asks for a name until one that is not in use is
+	 * typed.
+	 *
+	 * @throws Exception if the department cannot be created
+	 */
 	private void NewDepartment() throws Exception {
 		String name = Input.getString("Name: ");
 		while (Department.departments.containsKey(name))
