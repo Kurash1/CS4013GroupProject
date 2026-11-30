@@ -1,9 +1,6 @@
 package uni;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
-
 import db.*;
 import uni.programmes.*;;
 
@@ -141,6 +138,7 @@ public abstract class Programme {
 	public void addModule(String module, int yearOfStudy, Term term) {
 		addModule(module, yearOfStudy, term, false);
 	}
+
 	/**
 	 * Adds a module to the programme.
 	 *

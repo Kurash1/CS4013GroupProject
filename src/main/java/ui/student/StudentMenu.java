@@ -2,7 +2,6 @@ package ui.student;
 
 import app.App;
 import uni.*;
-import view.*;
 import ui.*;
 
 /**
