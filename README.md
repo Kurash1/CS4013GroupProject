@@ -13,7 +13,7 @@
 4. Navigate to `src/main/java/app/App.java`.
 5. Run the `main()` method.
 
-##Preconfigured Accounts
+## Preconfigured Accounts
 
 - **Administrator** — Username: `admin`; Password: `oilu4gjl2kc7jypc`
 - **Faculty** — Username: `aaron.powell`; Password: `8lvmqh6e7myf9vox`
