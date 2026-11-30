@@ -10,18 +10,39 @@ import uni.ProgrammeModule;
 import uni.Student;
 
 /**
- * Lets a student choose which optional modules of their programme they want to take. 
- * Compulsory modules are not shown here, because the student is always registered on them (see RegisteredModulesMenu).
- * Assumptions: there is no limit on the number of optional modules or credits a student can choose, and a selection can be changed at any time.
+ * Lets a student choose which optional modules of their programme they want to
+ * take. Compulsory modules are not shown here, because the student is always
+ * registered on them (see {@link RegisteredModulesMenu}).
+ *
+ * <p>
+ * Assumptions: there is no limit on the number of optional modules or credits a
+ * student can choose, and a selection can be changed at any time.
+ * </p>
+ *
+ * @author Belén López juárez and Jesse Ranta
+ * @see uni.ProgrammeModule#isOptional()
+ * @see uni.Student#selectOptional(String)
+ * @see StudentMenu
  */
 public class OptionalModulesMenu implements IMenu {
+	/**
+	 * The logged-in student.
+	 */
 	private Student student;
 
+	/**
+	 * Creates the menu.
+	 *
+	 * @param student the logged-in student
+	 */
 	public OptionalModulesMenu(Student student) {
 		this.student = student;
 	}
 
-	// Lists the optional modules, lets the student select or deselect one and returns to the student menu when they choose 0.
+	/**
+	 * Lists the optional modules, lets the student select or deselect one and
+	 * returns to the student menu when they choose 0.
+	 */
 	public void Open() {
 		System.out.println("===== OPTIONAL MODULE SELECTION =====");
 
