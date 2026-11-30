@@ -40,7 +40,7 @@ public class StudentMenu implements IMenu {
 		System.out.println("7. Progression Status");
 		System.out.println("0. Log Out");
 
-		int choice = Input.getInt("Enter your choice: ", 0, 6);
+		int choice = Input.getInt("Enter your choice: ", 0, 7);
 
 		switch (choice) {
 			case 0:
