@@ -8,15 +8,33 @@ import uni.Programme;
 import uni.ProgrammeModule;
 import uni.Student;
 
-// Shows a student the programme they are registered on: code, title, award, department, duration and the modules it contains, grouped by year and semester.
+/**
+ * Shows a student the programme they are registered on: its code, title,
+ * award, department, duration and the modules it contains, grouped by year
+ * and semester.
+ *
+ * @author Belén López Juárez
+ * @see uni.Programme
+ * @see StudentMenu
+ */
 public class ProgrammeInformationMenu implements IMenu {
+	/**
+	 * The logged-in student.
+	 */
 	private Student student;
 
+	/**
+	 * Creates the menu.
+	 *
+	 * @param student the logged-in student
+	 */
 	public ProgrammeInformationMenu (Student student) {
 		this.student = student;
 	}
 
-	// prints the student's programme information and returns to the student menu.
+	/**
+	 * Prints the student's programme information and returns to the student menu.
+	 */
 	public void Open() {
 		System.out.println("===== PROGRAMME INFORMATION =====");
 
@@ -45,7 +63,12 @@ public class ProgrammeInformationMenu implements IMenu {
 		App.menu = new StudentMenu(student);
 	}
 
-	// Lists the programme's modules by year of study, then by semester.
+	/**
+	 * Lists the modules of the programme by year of study, then by semester, with
+	 * the total number of modules and credits.
+	 *
+	 * @param programme the programme whose modules are listed
+	 */
 	private void printModules(Programme programme) {
 		ArrayList<ProgrammeModule> entries = new ArrayList<>(programme.getModules().values());
 
