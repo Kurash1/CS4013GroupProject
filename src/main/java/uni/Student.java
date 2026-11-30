@@ -1,9 +1,9 @@
 package uni;
-
 import java.util.HashMap;
 
 import db.CSVField;
 import db.CSVWriter;
+import java.util.ArrayList;
 
 /**
  * Stores the personal and contact information for one student. The student ID
@@ -23,6 +23,7 @@ public class Student {
 	private String phoneNumber;
 
 	private String programmeCode;
+	private ArrayList<String> optionalModuleCodes = new ArrayList<>();
 
 	public static HashMap<String, Student> students = new HashMap<String, Student>();
 
@@ -67,6 +68,31 @@ public class Student {
 		return programmeCode;
 	}
 
+	// FOR OPTIONAL MODULES:
+	public ArrayList<String> getOptionalModuleCodes() {
+		return new ArrayList<>(optionalModuleCodes);
+	}
+	
+	public boolean hasSelectedOptional(String moduleCode) {
+		return optionalModuleCodes.contains(moduleCode);
+	}
+	
+	public void selectOptional(String moduleCode) {
+		Programme p = getProgramme();
+		ProgrammeModule entry = p == null ? null : p.findModule(moduleCode);
+		if (entry == null || !entry.isOptional()) {
+			throw new IllegalArgumentException("Not an optional module of this programme");
+		}
+		String code = entry.getModule().getCode();
+		if (!optionalModuleCodes.contains(code)) {
+			optionalModuleCodes.add(code);
+		}
+	}
+	
+	public void deselectOptional(String moduleCode) {
+		optionalModuleCodes.remove(moduleCode);
+	}
+
 	/** Resolves the programme after loading. */
 	public Programme getProgramme() {
 		return Programme.getProgramme(programmeCode);
@@ -91,6 +117,7 @@ public class Student {
 			writer.writeString(student.correspondenceAddress);
 			writer.writeString(student.phoneNumber);
 			writer.writeString(student.programmeCode == null ? "" : student.programmeCode);
+			writer.writeArrayList(student.optionalModuleCodes);
 			writer.endObject();
 		}
 	}
@@ -109,6 +136,13 @@ public class Student {
 		if (field.hasField(7)) {
 			String code = field.getString(7);
 			student.programmeCode = code.isEmpty() ? null : code;
+		}
+		if (field.hasField(8)) {
+			for (String code : field.getArrayList(8)) {
+				if (!code.isEmpty()) {
+					student.optionalModuleCodes.add(code);
+				}
+			}
 		}
 	}
 
