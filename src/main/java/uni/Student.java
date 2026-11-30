@@ -6,14 +6,14 @@ import db.CSVWriter;
 import java.util.ArrayList;
 
 /**
- * Stores the personal and contact information for one student. The student ID
+ * Stores the personal and contact information for one student, It also stores the student's programme and selected optional modules. The student ID
  * is exposed for reading but has no public setter.
- *
- * @see StudentMenu
+ * @author Annie Kambili Mzembe
+ * @see ui.student.StudentMenu
  */
 
 public class Student {
-	// Student info
+	/** Student data. */
 	private String studentID;
 	private String firstName;
 	private String lastName;
@@ -23,8 +23,9 @@ public class Student {
 	private String phoneNumber;
 
 	private String programmeCode;
+	/** Codes of the optional modules the student has selected. */
 	private ArrayList<String> optionalModuleCodes = new ArrayList<>();
-
+	/** All students, indexed by student ID. */
 	public static HashMap<String, Student> students = new HashMap<String, Student>();
 
 	/**
@@ -40,7 +41,6 @@ public class Student {
 	 * @param programmeCode         code of an existing programme
 	 */
 
-	// Constructor
 	public Student(String firstName, String lastName, String studentID,
 			String email, String termTimeAddress,
 			String correspondenceAddress, String phoneNumber, String programmeCode) {
@@ -63,12 +63,12 @@ public class Student {
 
 	/**
 	 * Returns the stored programme code, or null for legacy unassigned students.
+	 * @return the programme code, or null if unassigned.
 	 */
 	public String getProgrammeCode() {
 		return programmeCode;
 	}
 
-	// FOR OPTIONAL MODULES:
 	public ArrayList<String> getOptionalModuleCodes() {
 		return new ArrayList<>(optionalModuleCodes);
 	}
@@ -76,7 +76,14 @@ public class Student {
 	public boolean hasSelectedOptional(String moduleCode) {
 		return optionalModuleCodes.contains(moduleCode);
 	}
-	
+
+	/**
+	 * Selects an optional module of the student's programme.
+	 *
+	 * @param moduleCode code of the module
+	 * @throws IllegalArgumentException if the module is not an optional module of
+	 *                                  the student's programme
+	 */
 	public void selectOptional(String moduleCode) {
 		Programme p = getProgramme();
 		ProgrammeModule entry = p == null ? null : p.findModule(moduleCode);
@@ -98,7 +105,10 @@ public class Student {
 		return Programme.getProgramme(programmeCode);
 	}
 
-	/** Assigns an existing programme. */
+	/** Assigns an existing programme. 
+	* @param code
+	* @throws IllegalArgumentException if no such programme exists.
+	*/
 	public void setProgramme(String code) {
 		Programme p = Programme.getProgramme(code);
 		if (p == null)
@@ -150,7 +160,6 @@ public class Student {
 		return students.getOrDefault(studentID, null);
 	}
 
-	// Getters
 	/**
 	 * Returns first name.
 	 * 
@@ -221,7 +230,6 @@ public class Student {
 		return phoneNumber;
 	}
 
-	// Setters
 	/**
 	 * Updates first name.
 	 * 
@@ -282,11 +290,11 @@ public class Student {
 		this.phoneNumber = phoneNumber;
 	}
 
-	// Display student info
 	/**
-	 * Returns student details to an authorized caller.
+	 * Returns the student's details as readable text.
 	 * 
 	 * @return a readable summary of this object
+	 * @throws Exception.
 	 */
 
 	public String displayStudentDetails() throws Exception {
