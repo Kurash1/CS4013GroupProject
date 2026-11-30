@@ -10,7 +10,20 @@ import user.FacultyUser;
 import user.IUser;
 import user.StudentUser;
 
+/**
+ * Menu for administrators to list, view, edit and create user accounts of the
+ * three kinds: students, faculty members and administrators.
+ *
+ * @author Annie Kambili Mzembe
+ * @see user.IUser
+ * @see AdminMenu
+ */
 public class UsersMenu implements IMenu {
+	/**
+	 * Shows the options and carries out the one that the administrator chooses.
+	 *
+	 * @throws Exception if an action of the menu fails
+	 */
 	public void Open() throws Exception {
 		System.out.println("===== USERS MENU =====");
 		System.out.println("1. List Users");
@@ -31,6 +44,9 @@ public class UsersMenu implements IMenu {
 		}
 	}
 
+	/**
+	 * Prints the username of every account.
+	 */
 	private void ListUsers() {
 		System.out.println();
 		for (IUser user : IUser.users.values()) {
@@ -38,6 +54,13 @@ public class UsersMenu implements IMenu {
 		}
 	}
 
+	/**
+	 * Shows one account and lets the administrator reset its password or edit its
+	 * details: the department of a faculty member, or the personal details and
+	 * programme of a student.
+	 *
+	 * @throws Exception if the password cannot be changed
+	 */
 	private void ViewUser() throws Exception {
 		IUser user = Input.getUser();
 		System.out.println();
@@ -98,6 +121,11 @@ public class UsersMenu implements IMenu {
 			student.setProgramme(Input.getProgramme().getCode());
 	}
 
+	/**
+	 * Asks which kind of account to create and goes to the matching method.
+	 *
+	 * @throws Exception if the account cannot be created
+	 */
 	private void NewUser() throws Exception {
 		System.out.println("1. Student");
 		System.out.println("2. Faculty");
@@ -115,6 +143,12 @@ public class UsersMenu implements IMenu {
 			NewAdminUser();
 	}
 
+	/**
+	 * Creates a student record and the account that gives access to it. The
+	 * username of the account is the student ID. A programme must exist first.
+	 *
+	 * @throws Exception if the account cannot be created
+	 */
 	private void NewStudentUser() throws Exception {
 		String studentID = Input.getString("StudentID: ");
 		while (IUser.users.containsKey(studentID))
@@ -138,6 +172,11 @@ public class UsersMenu implements IMenu {
 		new StudentUser(studentID, password, studentID);
 	}
 
+	/**
+	 * Creates a faculty account in an existing department.
+	 *
+	 * @throws Exception if the account cannot be created
+	 */
 	private void NewFacultyUser() throws Exception {
 		String username = Input.getString("Username: ");
 		while (IUser.users.containsKey(username))
@@ -149,6 +188,11 @@ public class UsersMenu implements IMenu {
 		new FacultyUser(username, password, department.getName());
 	}
 
+	/**
+	 * Creates an administrator account.
+	 *
+	 * @throws Exception if the account cannot be created
+	 */
 	private void NewAdminUser() throws Exception {
 		String username = Input.getString("Username: ");
 		while (IUser.users.containsKey(username))
