@@ -9,20 +9,36 @@ import uni.Student;
 import view.ResultsSummary;
 
 /**
- * Lets a department hold an exam board for one student.
- * The board reviews the student's results for one year of study (or all years) and records the progression decision produced by {@link Department#holdExamBoard}.
+ * Lets a department hold an exam board for one student. The board reviews the
+ * student's results for one year of study (or all years) and records the
+ * progression decision produced by {@link Department#holdExamBoard}.
  *
- * Assumptions: an exam board only reviews students on programmes run by its own department, and the decision is only shown, not stored.
+ * <p>
+ * Assumptions: an exam board only reviews students on programmes run by its own
+ * department, and the decision is only shown, not stored.
+ * </p>
+ *
+ * @author Belén López Juárez
+ * @see ResultsSummary
+ * @see Department#holdExamBoard(String, double, int)
  */
 public class HoldExamBoardMenu implements IMenu {
+	/** The department of the faculty member, which holds the exam board. */
 	private Department department;
 
-	// Creates the menu.
+	/**
+	 * Creates the menu.
+	 *
+	 * @param department the department holding the exam board
+	 */
 	public HoldExamBoardMenu(Department department) {
 		this.department = department;
 	}
 
-	// Asks for a student and a year, prints the exam board decision and returns to the faculty menu.
+	/**
+	 * Asks for a student and a year, prints the exam board decision and returns to
+	 * the faculty menu.
+	 */
 	public void Open() {
 		System.out.println("===== EXAM BOARD =====");
 
