@@ -14,9 +14,11 @@ import view.Transcript;
 
 public class AcademicTranscriptMenu implements IMenu {
 	private Student student;
+	private IMenu returnMenu;
 
-	public AcademicTranscriptMenu(Student student) {
+	public AcademicTranscriptMenu(Student student, IMenu returnMenu) {
 		this.student = student;
+		this.returnMenu = returnMenu;
 	}
 
 	public void Open() throws Exception {
@@ -37,6 +39,6 @@ public class AcademicTranscriptMenu implements IMenu {
 
 		System.out.println(transcript.generateTranscript());
 
-		App.menu = new StudentMenu(student);
+		App.menu = returnMenu;
 	}
 }

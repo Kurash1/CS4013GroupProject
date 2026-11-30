@@ -71,7 +71,7 @@ public class ModuleMenu implements IMenu {
 			code = Input.getString("Module with this id already exists\nModule Code: ");
 		String title = Input.getString("Title: ");
 		int credits = Input.getInt("Credits: ", 0, Integer.MAX_VALUE);
-		System.out.println("1. Pass/Faile");
+		System.out.println("1. Pass/Fail");
 		System.out.println("2. Graded");
 		int passFail = Input.getInt("Choice: ", 1, 2);
 		String lecturer = Input.getString("Lecturer: ");

@@ -5,6 +5,7 @@ import app.App;
 import uni.*;
 import view.*;
 import ui.*;
+import ui.student.AcademicTranscriptMenu;
 
 /**
  * Command-line menu for faculty staff. Lets them enter module results and look
@@ -42,8 +43,9 @@ public class FacultyMenu implements IMenu {
 		System.out.println("3. Show progression status");
 		System.out.println("4. Show award classification");
 		System.out.println("5. Hold exam board");
+		System.out.println("6. View Student Transcript");
 		System.out.println("0. Exit");
-		int choice = Input.getInt("Choice: ", 0, 5);
+		int choice = Input.getInt("Choice: ", 0, 6);
 
 		if (choice == 1) {
 			App.menu = new RecordResultMenu(department);
@@ -55,6 +57,9 @@ public class FacultyMenu implements IMenu {
 			App.menu = new AwardClassificationMenu(department);
 		} else if (choice == 5) {
 			App.menu = new HoldExamBoardMenu(department);
+		} else if (choice == 6) {
+			Student student = Input.getStudent();
+			App.menu = new AcademicTranscriptMenu(student, this);
 		} else if (choice == 0) {
 			App.menu = new MainMenu();
 		} else {

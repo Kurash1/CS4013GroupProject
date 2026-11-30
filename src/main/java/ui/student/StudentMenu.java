@@ -56,7 +56,7 @@ public class StudentMenu implements IMenu {
 				App.menu = new OptionalModulesMenu(student);
 				break;
 			case 5:
-				App.menu = new AcademicTranscriptMenu(student);
+				App.menu = new AcademicTranscriptMenu(student, this);
 				break;
 			default:
 				System.out.println("Invalid choice. Please try again.");
