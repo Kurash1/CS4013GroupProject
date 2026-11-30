@@ -7,7 +7,18 @@ import uni.Module;
 import user.FacultyUser;
 import user.IUser;
 
+/**
+ * Menu for administrators to list, view, edit and create modules. A module
+ * has a lecturer, who must be a faculty user.
+ *
+ * @author TODO (add the author found with git log)
+ * @see uni.Module
+ * @see AdminMenu
+ */
 public class ModuleMenu implements IMenu {
+	/**
+	 * Shows the options and carries out the one that the administrator chooses.
+	 */
 	public void Open() {
 		System.out.println("===== MODULE MENU =====");
 		System.out.println("1. List Modules");
@@ -28,6 +39,9 @@ public class ModuleMenu implements IMenu {
 		}
 	}
 
+	/**
+	 * Prints the code of every module.
+	 */
 	public void ListModules() {
 		System.out.println();
 		for (Module module : Module.modules.values()) {
@@ -35,6 +49,10 @@ public class ModuleMenu implements IMenu {
 		}
 	}
 
+	/**
+	 * Shows one module and lets the administrator change its lecturer, title,
+	 * credits or Pass/Fail setting, or remove the lecturer.
+	 */
 	public void ViewModule() {
 		Module module = Input.getModule();
 		System.out.println();
@@ -65,6 +83,11 @@ public class ModuleMenu implements IMenu {
 			module.setPassFail(Input.getInt("1. Pass/Fail, 2. Graded: ", 1, 2) == 1);
 	}
 
+	/**
+	 * Creates a module. It asks for a code that is not in use, the title, the
+	 * credits, whether it is Pass/Fail or graded, and the lecturer, who must be
+	 * an existing faculty user.
+	 */
 	public void NewModule() {
 		String code = Input.getString("Module Code: ");
 		while (Module.modules.containsKey(code))
