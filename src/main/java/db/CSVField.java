@@ -10,12 +10,13 @@ import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
 
 /**
- * This class provides methods for reading and decoding fields from a CSV record.
+ * This class provides methods for reading and decoding fields from a CSV
+ * record.
  * It allows retrieving different types of values, including integers, strings,
  * byte arrays, secret keys, ArrayLists and Maps. Encoded values are decoded
  * using Base64 when necessary.
  *
- * @author Annie Kambili Mzembe
+ * @author Jesse Ranta
  */
 public class CSVField {
 	/**

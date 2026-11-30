@@ -8,6 +8,7 @@ import uni.Student;
 /**
  * Shows a student their personal details and lets them update any of them.
  *
+ * @author Annie Kambili Mzembe
  * @author Jesse Ranta
  * @see uni.Student
  * @see StudentMenu

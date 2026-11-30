@@ -15,7 +15,7 @@ import uni.programmes.UndergraduateProgramme;
  * Menu for administrators to list, view, edit and create programmes, and to
  * add modules to a programme and assign students to it.
  *
- * @author Annie Kambili Mzembe
+ * @author Jesse Ranta
  * @see uni.Programme
  * @see AdminMenu
  */

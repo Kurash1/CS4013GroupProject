@@ -13,7 +13,7 @@ import db.*;
  * encrypted password and the name of the department the faculty member works
  * in. After a successful login it opens the faculty menu for that department.
  *
- * @author Annie Kambili Mzembe
+ * @author Jesse Ranta
  * @see IUser
  * @see Department
  * @see FacultyMenu

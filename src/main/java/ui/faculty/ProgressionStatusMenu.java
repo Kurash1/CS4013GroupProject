@@ -17,7 +17,8 @@ import view.ResultsSummary;
  * no failed module).
  * </p>
  *
- * @author Belén López Juárez and Jesse Ranta
+ * @author Belén López Juárez
+ * @author Jesse Ranta
  * @see ResultsSummary
  * @see Progression
  */
@@ -47,14 +48,16 @@ public class ProgressionStatusMenu implements IMenu {
 		ResultsSummary summary = ResultsSummary.of(student.getStudentID(), year == 0 ? null : year);
 
 		if (!summary.hasResults()) {
-			System.out.println("No results found for " + student.getFirstName() + " " + student.getLastName() + (year == 0 ? "." : " in year " + year + "."));
+			System.out.println("No results found for " + student.getFirstName() + " "
+					+ student.getLastName() + (year == 0 ? "." : " in year " + year + "."));
 			App.menu = new FacultyMenu(department);
 			return;
 		}
 
 		Progression progression = summary.getProgression();
 
-		System.out.println("\nStudent: " + student.getFirstName() + " " + student.getLastName() + " (" + student.getStudentID() + ")");
+		System.out.println("\nStudent: " + student.getFirstName() + " " + student.getLastName() + " ("
+				+ student.getStudentID() + ")");
 		System.out.println(year == 0 ? "All years" : "Year " + year);
 		System.out.println("Modules: " + summary.getModuleCount() + " (" + summary.getCredits() + " credits)");
 		System.out.println("QCA: " + String.format("%.2f", summary.getQca()));

@@ -23,6 +23,7 @@ import uni.Term;
  * replaced.
  *
  * @author Jesse Ranta
+ * @author Belén López Juárez
  * @see Semester#addModuleResult(Module, Double)
  * @see ProgrammeModule
  * @see FacultyMenu

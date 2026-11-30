@@ -9,7 +9,7 @@ import ui.MainMenu;
  * The main menu of an administrator. From here the administrator can manage
  * users, departments, programmes and modules.
  *
- * @author Annie Kambili Mzembe
+ * @author Jesse Ranta
  * @see UsersMenu
  * @see DepartmentsMenu
  * @see ProgrammesMenu
