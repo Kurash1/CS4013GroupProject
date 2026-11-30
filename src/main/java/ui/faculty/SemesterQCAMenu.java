@@ -56,8 +56,7 @@ public class SemesterQCAMenu implements IMenu {
 		}
 
 		try {
-			System.out.println("\nSemester QCA: "
-					+ String.format("%.2f", semester.calculateSemesterQCA()));
+			System.out.println("\nSemester QCA: " + String.format("%.2f", semester.calculateSemesterQCA()));
 		} catch (RuntimeException e) {
 			// For example a result for a module that has been deleted.
 			System.out.println("\nSemester QCA could not be calculated: " + e.getMessage());
