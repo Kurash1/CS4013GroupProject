@@ -234,17 +234,17 @@ public class Transcript {
 		for (Semester semester : semesters) {
 
 			transcript.append("\nAcademic Year: ")
-					.append(semester.getAcademicYear())
+					.append(semester.getYear())
 					.append("\n");
 
 			transcript.append("Semester: ")
-					.append(semester.getSemesterName())
+					.append(semester.getTerm())
 					.append("\n");
 
 			// Retrieve semester module results.
 			// Semester stores Module references and numerical percentage results.
 
-			for (Map.Entry<Module, Double> entry : semester.getModuleResults().entrySet()) {
+			for (Map.Entry<String, Double> entry : semester.getModuleResults().entrySet()) {
 				transcript.append("\nModule: ")
 						.append(entry.getKey().toString());
 
@@ -278,8 +278,9 @@ public class Transcript {
 		double weightedPoints = 0.0;
 		int attemptedCredits = 0;
 		for (Semester semester : semesters) {
-			for (Map.Entry<Module, Double> entry : semester.getModuleResults().entrySet()) {
-				int credits = entry.getKey().getCredits();
+			for (Map.Entry<String, Double> entry : semester.getModuleResults().entrySet()) {
+				Module module = Module.getModule(entry.getKey());
+				int credits = module.getCredits();
 				double points = Grades.getQpv(entry.getValue());
 				weightedPoints += credits * points;
 				attemptedCredits += credits;

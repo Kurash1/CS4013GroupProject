@@ -1,8 +1,15 @@
 package uni;
 
-import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Optional;
+
+import db.CSVField;
+import db.CSVWriter;
+
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
+
 import view.*;
 
 /**
@@ -14,15 +21,35 @@ import view.*;
 public class Semester {
 
 	// Semester information
-	private String semesterName;
-	private String academicYear;
+	private int year;
+	private Term term;
 
 	// Student associated with this semester
-	private Student student;
+	private String studentID;
+	private String programme;
 
 	// Stores each module and its corresponding grade
 	// References Module (Member 2) and Grades (Member 3)
-	private Map<Module, Double> moduleResults;
+	private Map<String, Double> moduleResults;
+
+	public static ArrayList<Semester> semesters = new ArrayList<>();
+
+	public static ArrayList<Semester> getSemesters(String studentID, Optional<Term> term, Integer year) {
+		ArrayList<Semester> result = new ArrayList<>();
+
+		for (Semester semester : semesters) {
+			if (year != null && semester.year != year.intValue())
+				continue;
+			if (term.isPresent() && semester.term != term.get())
+				continue;
+			if (studentID != null && !semester.studentID.equals(studentID))
+				continue;
+
+			result.add(semester);
+		}
+
+		return result;
+	}
 
 	// Constructor
 	/**
@@ -32,33 +59,24 @@ public class Semester {
 	 * @param academicYear academic year
 	 * @param student      associated student
 	 */
-	public Semester(String semesterName, String academicYear, Student student) {
+	public Semester(int year, Term term, String student, String programme) {
+		this.year = year;
+		this.term = term;
+		this.studentID = student;
+		this.moduleResults = new HashMap<>();
+		this.programme = programme;
 
-		this.semesterName = semesterName;
-		this.academicYear = academicYear;
-		this.student = student;
-
-		this.moduleResults = new LinkedHashMap<>();
+		semesters.add(this);
 	}
 
 	// Getters
 
-	/**
-	 * Returns the semester name.
-	 * 
-	 * @return semester name
-	 */
-	public String getSemesterName() {
-		return semesterName;
+	public int getYear() {
+		return year;
 	}
 
-	/**
-	 * Returns the academic year.
-	 * 
-	 * @return academic year
-	 */
-	public String getAcademicYear() {
-		return academicYear;
+	public Term getTerm() {
+		return term;
 	}
 
 	/**
@@ -67,7 +85,7 @@ public class Semester {
 	 * @return associated student
 	 */
 	public Student getStudent() {
-		return student;
+		return Student.getStudent(studentID);
 	}
 
 	/**
@@ -75,29 +93,11 @@ public class Semester {
 	 * 
 	 * @return unmodifiable module result map
 	 */
-	public Map<Module, Double> getModuleResults() {
+	public Map<String, Double> getModuleResults() {
 		return Collections.unmodifiableMap(moduleResults);
 	}
 
 	// Setters
-
-	/**
-	 * Updates the semester name.
-	 * 
-	 * @param semesterName semester name
-	 */
-	public void setSemesterName(String semesterName) {
-		this.semesterName = semesterName;
-	}
-
-	/**
-	 * Updates the academic year.
-	 * 
-	 * @param academicYear academic year
-	 */
-	public void setAcademicYear(String academicYear) {
-		this.academicYear = academicYear;
-	}
 
 	// Add a module and its corresponding grade
 	/**
@@ -115,7 +115,7 @@ public class Semester {
 					"Module and grade cannot be null.");
 		}
 
-		moduleResults.put(module, grade);
+		moduleResults.put(module.getCode(), grade);
 	}
 
 	// Calculate semester QCA
@@ -132,9 +132,9 @@ public class Semester {
 		double totalGradePoints = 0.0;
 		int totalCredits = 0;
 
-		for (Map.Entry<Module, Double> entry : moduleResults.entrySet()) {
+		for (Map.Entry<String, Double> entry : moduleResults.entrySet()) {
 
-			Module module = entry.getKey();
+			Module module = Module.getModule(entry.getKey());
 			Double grade = entry.getValue();
 
 			int credits = module.getCredits();
@@ -172,10 +172,10 @@ public class Semester {
 	 */
 	public String displaySemesterDetails() throws Exception {
 
-		return "Semester: " + semesterName +
-				"\nAcademic Year: " + academicYear +
-				"\nStudent: " + student.getFirstName() +
-				" " + student.getLastName() +
+		return "Semester: " + term +
+				"\nAcademic Year: " + year +
+				"\nStudent: " + getStudent().getFirstName() +
+				" " + getStudent().getLastName() +
 				"\nNumber of Modules: " + moduleResults.size() +
 				"\nSemester QCA: " + calculateSemesterQCA();
 	}
@@ -188,4 +188,29 @@ public class Semester {
 	 * Semester may need to reference this information when
 	 * displaying or calculating a student’s academic results.
 	 */
+
+	public static void serialize(CSVWriter writer) {
+		for (Semester semester : semesters) {
+			writer.startObject("semester");
+			writer.writeInt(semester.year);
+			writer.writeString(semester.term.toString());
+			writer.writeString(semester.studentID);
+			writer.writeString(semester.programme);
+			writer.writeMapStringDouble(semester.moduleResults);
+			writer.endObject();
+		}
+	}
+
+	public static void deserialize(CSVField field) {
+		if (!field.getType().equals("semester"))
+			return;
+
+		Integer year = field.getInt(0);
+		Term term = Term.valueOf(field.getString(1));
+		String student = field.getString(2);
+		String programme = field.getString(3);
+
+		Semester semester = new Semester(year, term, student, programme);
+		semester.moduleResults = field.getMapStringDouble(4);
+	}
 }

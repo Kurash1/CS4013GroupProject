@@ -7,6 +7,7 @@ import java.util.Scanner;
 import uni.Department;
 import uni.Module;
 import uni.Programme;
+import uni.Semester;
 import uni.Student;
 import user.AdminUser;
 import user.FacultyUser;
@@ -25,6 +26,7 @@ public class CSVDatabase {
 		Module.serialize(writer);
 		Programme.serialize(writer);
 		Student.serialize(writer);
+		Semester.serialize(writer);
 
 		csv.write(writer.construct());
 		csv.close();
@@ -45,6 +47,7 @@ public class CSVDatabase {
 			Module.deserialize(field);
 			Programme.deserialize(field);
 			Student.deserialize(field);
+			Semester.deserialize(field);
 		}
 		reader.close();
 	}

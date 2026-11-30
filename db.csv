@@ -1,5 +1,6 @@
 admin-user;YWRtaW4=;LrFXaCm+L9MMXKlLaDbdPw==;DX6KmO1UZDle+sF+GNdypjccRV0OSfhaQwh5fYedurA=
 faculty-user;ZjE=;U2NpZW5jZSBhbmQgRW5naW5lZXJpbmc=;1JFuaWghrdR6YQcIR4jFJQ==;HGp+834gOLvatoFZ5zQzLbHmbc6wpcC/kKeihjvEo+Y=
+student-user;MjU0;4I4VDgsQ9SkbPfW6KKEa2A==;PVoWtVpGrYdqiHDqIF4v3wvQmc5CHfOHwEXy9XflLOI=;MjU0
 department;U2NpZW5jZSBhbmQgRW5naW5lZXJpbmc=;TE0xMjE=;
 module;Q1M0MjIy;U29mdHdhcmUgRGV2ZWxvcG1lbnQ=;Ng==;ZmFsc2U=;ZjE=
 module;Q1M0MDEy;UmVwcmVzZW50YXRpb24gYW5kIE1vZGVsbGluZw==;Ng==;ZmFsc2U=;ZjE=
@@ -22,3 +23,5 @@ programmeModule;TE0xMjE=;Q1M0MTgy;MQ==;U1BSSU5H
 programmeModule;TE0xMjE=;TVM0MTEx;MQ==;QVVUVU1O
 programmeModule;TE0xMjE=;RVQ0MDEx;MQ==;QVVUVU1O
 programmeModule;TE0xMjE=;RVQ0MTYy;MQ==;U1BSSU5H
+student;MjU0;VGVz;VGluZw==;dGVzdGluZ0BvcmcuY29t;VW5kZXIgYSBicmlkZ2U=;VW5kZXIgdGhhdCBicmlkZ2U=;MA==;TE0xMjE=
+semester;MQ==;QVVUVU1O;MjU0;TE0xMjE=;Q1M0MDEy:OTAuMA==
