@@ -11,7 +11,18 @@ import uni.programmes.PostgraduateProgramme;
 import uni.programmes.ResearchProgramme;
 import uni.programmes.UndergraduateProgramme;
 
+/**
+ * Menu for administrators to list, view, edit and create programmes, and to
+ * add modules to a programme and assign students to it.
+ *
+ * @author Annie Kambili Mzembe
+ * @see uni.Programme
+ * @see AdminMenu
+ */
 public class ProgrammesMenu implements IMenu {
+	/**
+	 * Shows the options and carries out the one that the administrator chooses.
+	 */
 	public void Open() {
 		System.out.println("===== PROGRAMMES MENU =====");
 		System.out.println("1. List Programmes");
@@ -35,6 +46,9 @@ public class ProgrammesMenu implements IMenu {
 		}
 	}
 
+	/**
+	 * Prints the code of every programme.
+	 */
 	public void ListProgrammes() {
 		System.out.println();
 		for (Programme programme : Programme.programmes.values()) {
@@ -42,6 +56,11 @@ public class ProgrammesMenu implements IMenu {
 		}
 	}
 
+	/**
+	 * Shows one programme with its modules and lets the administrator add a
+	 * module, change the title, the duration or the department, assign a student
+	 * or list the students of the programme.
+	 */
 	public void ViewProgramme() {
 		Programme programme = Input.getProgramme();
 		System.out.println();
@@ -80,6 +99,12 @@ public class ProgrammesMenu implements IMenu {
 		}
 	}
 
+	/**
+	 * Creates a programme (the name of the method is not accurate, it does not
+	 * create a department). It asks for a code that is not in use, the title, the
+	 * department, the duration and the type of programme (undergraduate,
+	 * postgraduate or research).
+	 */
 	public void NewDepartment() {
 		String code = Input.getString("Programme Code: ");
 		while (Programme.programmes.containsKey(code))
@@ -119,11 +144,20 @@ public class ProgrammesMenu implements IMenu {
 		}
 	}
 
+	/**
+	 * Asks for a programme and adds a module to it.
+	 */
 	public void AddModuleToProgramme() {
 		AddModuleToProgramme(Input.getProgramme());
 	}
 
-	/** Adds a module to the selected programme. */
+	/**
+	 * Adds a module to the selected programme. It asks for the module, the year of
+	 * study and the semester. Nothing is added if the module is already in the
+	 * programme.
+	 *
+	 * @param programme the programme to add the module to
+	 */
 	private void AddModuleToProgramme(Programme programme) {
 		Module module = Input.getModule();
 		if (programme.findModule(module.getCode()) != null) {
