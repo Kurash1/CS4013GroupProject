@@ -1,6 +1,7 @@
 package view;
 
 import java.util.ArrayList;
+import java.util.Collection;
 
 /**
  * Converts percentages to letter grades and quality point values (QPV) and
@@ -88,7 +89,7 @@ public class Grades {
 	}
 
 	// Counts how many modules were failed (grade F, below 30%).
-	public static int countFails(ArrayList<Double> percentages) {
+	public static int countFails(Collection<Double> percentages) {
 		int fails = 0;
 		for (double p : percentages) {
 			if (p < 30) {

@@ -52,4 +52,9 @@ public class Progression {
 	public int getFailedModules() {
 		return failedModules;
 	}
+
+	@Override
+	public String toString() {
+		return getStatus() + " (" + getReason() + ")";
+	}
 }
