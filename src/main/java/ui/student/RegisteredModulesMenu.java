@@ -11,17 +11,35 @@ import uni.ProgrammeModule;
 import uni.Student;
 
 /**
- * Shows the modules a student is registered on. A student is registered on the modules of their programme, so the list comes from the programme's module entries (year of study and semester).
- * The list contains all compulsory modules of the programme plus the optional modules the student selected in OptionalModulesMenu.
+ * Shows the modules a student is registered on. A student is registered on the
+ * modules of their programme, so the list comes from the programme's module
+ * entries (year of study and semester). The list contains all compulsory
+ * modules of the programme plus the optional modules the student selected in
+ * {@link OptionalModulesMenu}.
+ *
+ * @author Jesse Ranta and Belén López Juárez
+ * @see uni.ProgrammeModule
+ * @see StudentMenu
  */
 public class RegisteredModulesMenu implements IMenu {
+	/**
+	 * The logged-in student.
+	 */
 	private Student student;
 
+	/**
+	 * Creates the menu.
+	 *
+	 * @param student the logged-in student
+	 */
 	public RegisteredModulesMenu(Student student) {
 		this.student = student;
 	}
 
-	// Asks for a year of study, prints the registered modules for it and returns to the student menu.
+	/**
+	 * Asks for a year of study, prints the registered modules for it and returns
+	 * to the student menu.
+	 */
 	public void Open() {
 		System.out.println("===== REGISTERED MODULES =====");
 
