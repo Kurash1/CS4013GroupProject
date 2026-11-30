@@ -13,7 +13,7 @@ import uni.*;
  * encrypted password and the ID of the student the account gives access to.
  * After a successful login it opens the student menu for that student.
  *
- * @author Annie Kambili Mzembe
+ * @author Jesse Ranta
  * @see IUser
  * @see Student
  * @see StudentMenu

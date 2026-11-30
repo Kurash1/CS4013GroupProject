@@ -13,6 +13,7 @@ import ui.student.AcademicTranscriptMenu;
  * student's overall QCA. All the options work on the department the faculty
  * member belongs to.
  *
+ * @author Belén López Juárez
  * @author Jesse Ranta
  * @see RecordResultMenu
  * @see SemesterQCAMenu

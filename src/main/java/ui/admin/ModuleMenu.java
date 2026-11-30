@@ -11,7 +11,7 @@ import user.IUser;
  * Menu for administrators to list, view, edit and create modules. A module
  * has a lecturer, who must be a faculty user.
  *
- * @author Annie Kambili Mzembe
+ * @author Jesse Ranta
  * @see uni.Module
  * @see AdminMenu
  */

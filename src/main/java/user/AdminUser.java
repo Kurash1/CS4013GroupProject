@@ -12,7 +12,7 @@ import ui.admin.AdminMenu;
  * the encrypted password. After a successful login it opens the administrator
  * menu.
  *
- * @author Annie Kambili Mzembe
+ * @author Jesse Ranta
  * @see IUser
  * @see AdminMenu
  */

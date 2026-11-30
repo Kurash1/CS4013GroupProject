@@ -1,4 +1,5 @@
 package ui.student;
+
 import java.util.ArrayList;
 import java.util.Comparator;
 
@@ -17,7 +18,7 @@ import uni.Student;
  * modules of the programme plus the optional modules the student selected in
  * {@link OptionalModulesMenu}.
  *
- * @author Jesse Ranta and Belén López Juárez
+ * @author Belén López Juárez
  * @see uni.ProgrammeModule
  * @see StudentMenu
  */
@@ -52,7 +53,8 @@ public class RegisteredModulesMenu implements IMenu {
 		}
 
 		System.out.println("Programme: " + programme.getCode() + " " + programme.getTitle());
-		int year = Input.getInt("Year of study (1-" + programme.getDurationYears() + ", 0 for all years): ", 0, programme.getDurationYears());
+		int year = Input.getInt("Year of study (1-" + programme.getDurationYears() + ", 0 for all years): ", 0,
+				programme.getDurationYears());
 
 		ArrayList<ProgrammeModule> entries = new ArrayList<>();
 		for (ProgrammeModule entry : programme.getModules().values()) {
@@ -64,7 +66,8 @@ public class RegisteredModulesMenu implements IMenu {
 		}
 
 		if (entries.isEmpty()) {
-			System.out.println("\nNo registered modules found" + (year == 0 ? "." : " for year " + year + "."));
+			System.out.println("\nNo registered modules found"
+					+ (year == 0 ? "." : " for year " + year + "."));
 			App.menu = new StudentMenu(student);
 			return;
 		}
@@ -81,7 +84,8 @@ public class RegisteredModulesMenu implements IMenu {
 				System.out.println("\n--- Year " + currentYear + " ---");
 			}
 			Module module = entry.getModule();
-			System.out.println(entry.getTerm() + ": " + module + (entry.isOptional() ? " [Optional]" : "") + (module.isPassFail() ? " [Pass/Fail]" : ""));
+			System.out.println(entry.getTerm() + ": " + module + (entry.isOptional() ? " [Optional]" : "")
+					+ (module.isPassFail() ? " [Pass/Fail]" : ""));
 			totalCredits += module.getCredits();
 		}
 

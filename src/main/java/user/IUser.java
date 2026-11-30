@@ -18,7 +18,7 @@ import ui.*;
  * attempt.
  * </p>
  *
- * @author Annie Kambili Mzembe
+ * @author Jesse Ranta
  * @see AdminUser
  * @see FacultyUser
  * @see StudentUser

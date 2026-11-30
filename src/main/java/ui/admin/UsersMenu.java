@@ -14,7 +14,7 @@ import user.StudentUser;
  * Menu for administrators to list, view, edit and create user accounts of the
  * three kinds: students, faculty members and administrators.
  *
- * @author Annie Kambili Mzembe
+ * @author Jesse Ranta
  * @see user.IUser
  * @see AdminMenu
  */

@@ -1,4 +1,5 @@
 package ui.student;
+
 import java.util.ArrayList;
 import java.util.Comparator;
 
@@ -19,7 +20,7 @@ import uni.Student;
  * student can choose, and a selection can be changed at any time.
  * </p>
  *
- * @author Belén López juárez and Jesse Ranta
+ * @author Belén López juárez
  * @see uni.ProgrammeModule#isOptional()
  * @see uni.Student#selectOptional(String)
  * @see StudentMenu

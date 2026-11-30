@@ -9,7 +9,7 @@ import uni.Department;
  * Menu for administrators to list, view, rename and create departments, and
  * to add modules and existing programmes to a department.
  *
- * @author Annie Kambili Mzembe
+ * @author Jesse Ranta
  * @see uni.Department
  * @see AdminMenu
  */
