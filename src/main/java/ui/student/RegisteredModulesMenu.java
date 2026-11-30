@@ -12,7 +12,7 @@ import uni.Student;
 
 /**
  * Shows the modules a student is registered on. A student is registered on the modules of their programme, so the list comes from the programme's module entries (year of study and semester).
- * Assumption: every module of the programme is compulsory for now.
+ * Assumption: every module of the programme is compulsory for now, because programmes do not yet mark modules as optional. Optional module selection is handled by OptionalModulesMenu.
  */
 public class RegisteredModulesMenu implements IMenu {
 	private Student student;
